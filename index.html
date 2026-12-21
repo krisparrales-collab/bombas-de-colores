@@ -474,8 +474,8 @@ const SLOTN={excl:'★ Exclusivos',lives:'♥ Vidas',bask:'Cestas',bomb:'Bombas'
 /* ================= AJUSTES FÁCILES DE CAMBIAR ================= */
 /* Ritmo de salida de las bombas: segundos entre una bomba y la siguiente */
 const SPAWN_INTERVAL_START=2.0;   // fase 1
-const SPAWN_INTERVAL_FACTOR=0.93; // cada fase multiplica el intervalo por esto (0.93 = 7 % más rápido por fase)
-const SPAWN_INTERVAL_MIN=0.40;    // límite: nunca salen más rápido que esto (se alcanza en la fase 23)
+const SPAWN_INTERVAL_FACTOR=0.975; // cada fase multiplica el intervalo por esto (0.975 = 2,5 % más rápido por fase)
+const SPAWN_INTERVAL_MIN=0.40;    // límite: nunca salen más rápido que esto
 /* Ayuda en las primeras fases: es máxima en la fase 1 y se va apagando poco a poco
    hasta desaparecer en RAMP_END_PHASE; desde ahí todo queda exactamente como antes */
 const RAMP_END_PHASE=9;        // fase en la que se vuelve al ritmo normal
@@ -484,9 +484,10 @@ const PHASE_LEN_EXTRA=4;       // bombas de más que dura la fase 1 (12 en vez d
 const FUSE_EXTRA=0.8;          // segundos de mecha de más en la fase 1
 const SPAWN_EXTRA=0.20;        // en la fase 1 las bombas salen un 20 % antes (intervalo x0.80)
 const MAX_BOMBS_EXTRA=1;       // bombas de más permitidas a la vez en pantalla al principio
-/* Bombas que salen juntas en cada aparición (en grupo) */
-const GROUP_EXTRA_START=1.5;   // bombas extra por aparición en la fase 1 (1.5 = salen 2 o 3 juntas, media 2,5)
-const GROUP_END_PHASE=7;       // desde esta fase salen exactamente como antes (el extra baja suave hasta 0)
+/* Bombas que salen juntas en cada aparición (en grupo), de media */
+const GROUP_START=2.5;         // fase 1: 2,5 de media (la mitad de las veces 2, la otra mitad 3)
+const GROUP_STEP=0.03;         // cuánto sube la media en cada fase
+const GROUP_MAX=3.5;           // tope de la media (se alcanza en la fase 34)
 /* Vidas */
 const BASE_LIVES=3;                          // vidas con las que se empieza sin compras
 const EXTRA_LIFE_PRICES=[6000,8000,10000];   // precio de la 1.ª, 2.ª y 3.ª vida extra permanente
@@ -582,11 +583,13 @@ const spawnInterval=L=>Math.max(SPAWN_INTERVAL_MIN,SPAWN_INTERVAL_START*Math.pow
 // peso de la ayuda inicial: 1 en la fase 1, baja suavemente (curva coseno) hasta 0 en RAMP_END_PHASE
 const rampW=L=>L>=RAMP_END_PHASE?0:.5*(1+Math.cos(Math.PI*(L-1)/(RAMP_END_PHASE-1)));
 const phaseLen=L=>Math.round(PHASE_LEN_BASE+PHASE_LEN_EXTRA*rampW(L));
-// bombas extra por aparición: máximo en la fase 1, baja suavemente (curva coseno) hasta 0 en GROUP_END_PHASE
-const groupExtra=L=>L>=GROUP_END_PHASE?0:GROUP_EXTRA_START*.5*(1+Math.cos(Math.PI*(L-1)/(GROUP_END_PHASE-1)));
-function groupCount(L,dbl){const e=groupExtra(L);let n=1+Math.floor(e);if(e%1&&Math.random()<e%1)n++;if(Math.random()<dbl)n++;return n}
+// media de bombas por aparición: sube un poco en cada fase hasta GROUP_MAX
+const groupAvg=L=>Math.min(GROUP_MAX,GROUP_START+GROUP_STEP*(L-1));
+function groupCount(L){const e=groupAvg(L);let n=Math.floor(e);const f=e-n;if(f>1e-9&&Math.random()<f)n++;return Math.max(1,n)}
 function phaseFor(n){let L=1,need=phaseLen(1);while(n>=need){n-=need;L++;need=phaseLen(L)}return L}
-const params=L=>{const k=L-1,w=rampW(L);return{fuse:Math.max(2.1,5.2-k*.26)+FUSE_EXTRA*w,iv:spawnInterval(L)*(1-SPAWN_EXTRA*w),max:Math.min(16,2+L+Math.round(MAX_BOMBS_EXTRA*w)),black:L<3?0:Math.min(.3,.07+(L-3)*.025),dbl:L<5?0:Math.min(.45,(L-4)*.06)}};
+// intervalo entre apariciones: nunca más lento que en una fase anterior (así solo puede acelerar)
+const spawnIv=L=>{let m=Infinity;for(let l=1;l<=L;l++)m=Math.min(m,spawnInterval(l)*(1-SPAWN_EXTRA*rampW(l)));return m};
+const params=L=>{const k=L-1,w=rampW(L);return{fuse:Math.max(2.1,5.2-k*.26)+FUSE_EXTRA*w,iv:spawnIv(L),max:Math.min(16,2+L+Math.round(MAX_BOMBS_EXTRA*w)),black:L<3?0:Math.min(.3,.07+(L-3)*.025),dbl:L<5?0:Math.min(.45,(L-4)*.06)}};
 
 /* ---------- fuse geometry (units of R) ---------- */
 const FUSE=[];{const p=[[.86,-.86],[1.12,-1.22],[.68,-1.42],[1.06,-1.68]];for(let i=0;i<=20;i++){const t=i/20,u=1-t;
@@ -984,7 +987,7 @@ function update(dt){
   let alive=0;for(const b of bombs)if(!b.sinking)alive++;
   if(S.cleanPause<=0){
     S.spawnT-=dt;if(alive===0&&S.spawnT>.3)S.spawnT=.3;
-    if(S.spawnT<=0){if(alive<p.max){const n=groupCount(S.level,p.dbl);for(let i=0;i<n&&alive<p.max;i++){spawnBomb();alive++}}S.spawnT=p.iv*rnd(.7,1.25)}
+    if(S.spawnT<=0){if(alive<p.max){const n=groupCount(S.level);for(let i=0;i<n&&alive<p.max;i++){spawnBomb();alive++}}S.spawnT=p.iv*rnd(.7,1.25)}
   }
   S.coT-=dt;if(S.coT<=0){if(!cos.length)spawnCO();S.coT=rnd(13,21)}
 
@@ -1581,7 +1584,7 @@ let booted=false;const go=()=>{if(booted)return;booted=true;boot()};
 setTimeout(go,1500);
 if(document.fonts)document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{if(booted){lastKey='';layout();drawLegend()}});
 if(document.fonts)document.fonts.ready.then(()=>{if(booted){lastKey='';layout();drawLegend()}});
-window.__bombas={S,bombs,cos,baskets,release,held,P,Save,Missions,Wheel,Shop,Prog,ITEM,nav,start,Inv,spawnInterval,maxLives,params,phaseLen,phaseFor,groupExtra,groupCount,SPAWN_INTERVAL_MIN,get run(){return run}};
+window.__bombas={S,bombs,cos,baskets,release,held,P,Save,Missions,Wheel,Shop,Prog,ITEM,nav,start,Inv,spawnInterval,maxLives,params,phaseLen,phaseFor,groupAvg,groupCount,SPAWN_INTERVAL_MIN,get run(){return run}};
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
