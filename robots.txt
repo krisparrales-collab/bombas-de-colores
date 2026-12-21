@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://krisparrales-collab.github.io/bombas-de-colores/sitemap.xml
