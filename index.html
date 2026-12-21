@@ -195,21 +195,16 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
 .item.prem .buy.poor small{font:800 12px Rubik,sans-serif;color:#ff8a8a}
 .premtag{display:inline-block;align-self:flex-start;font:10px/1 Bungee,sans-serif;letter-spacing:.06em;color:#3b2200;background:linear-gradient(#ffe680,#f0a800);padding:4px 7px;border-radius:6px}
 .shopnote{grid-column:1/-1;margin:0;font-size:13px;color:#c9cbe0;line-height:1.35}
-/* inventario en partida */
-#inv{position:absolute;z-index:3;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);display:none;flex-direction:column;align-items:flex-end;gap:8px}
+/* inventario en partida: siempre desplegado */
+#inv{position:absolute;z-index:3;right:8px;bottom:calc(env(safe-area-inset-bottom) + 10px);display:none;flex-direction:column;gap:7px}
 #inv.on{display:flex}
-#invB{position:relative;width:48px;height:48px;border-radius:50%;border:2px solid #ffd75a;background:radial-gradient(circle at 35% 30%,#5a4210,#1a1204);box-shadow:0 0 12px rgba(255,200,40,.45),0 3px 0 rgba(0,0,0,.4);display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation}
-#invB svg{width:26px;height:26px}
-#invB b{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ffd23f;color:#3b2200;font:12px/20px Bungee,sans-serif;text-align:center}
-#invB b.z{background:#555a70;color:#dfe1ee}
-#invP{display:none;flex-direction:column;gap:6px;padding:8px;border-radius:16px;background:rgba(12,10,4,.88);border:2px solid #ffd75a;box-shadow:0 0 16px rgba(255,200,40,.35)}
-#inv.open #invP{display:flex}
-#invP button{display:flex;align-items:center;gap:8px;min-width:150px;height:44px;padding:0 10px;border-radius:11px;border:1px solid rgba(255,215,90,.5);background:rgba(255,215,90,.1);color:#fff;font:800 14px Rubik,sans-serif;cursor:pointer;touch-action:manipulation}
-#invP button svg{width:26px;height:26px;flex:0 0 26px}
-#invP button span{flex:1;text-align:left}
-#invP button b{font:13px Bungee,sans-serif;color:#ffd23f}
-#invP button:disabled{opacity:.4;cursor:default}
-#invP .none{font-size:12.5px;color:#d9d3b8;max-width:170px;line-height:1.3;margin:2px}
+#inv button{position:relative;width:40px;height:40px;border-radius:12px;border:2px solid #ffd75a;background:radial-gradient(circle at 35% 30%,#4a360c,#160f03);box-shadow:0 0 8px rgba(255,200,40,.35),0 2px 0 rgba(0,0,0,.4);display:grid;place-items:center;padding:0;cursor:pointer;touch-action:manipulation;--p:0}
+#inv button svg{width:22px;height:22px}
+#inv button b{position:absolute;z-index:2;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ffd23f;color:#3b2200;font:10px/17px Bungee,sans-serif;text-align:center}
+#inv button:disabled{opacity:.38;cursor:default;box-shadow:none}
+#inv button:disabled b{background:#555a70;color:#dfe1ee}
+#inv button.act{opacity:1;border-color:#fff3b0;box-shadow:0 0 14px rgba(255,220,80,.8)}
+#inv button.act::after{content:"";position:absolute;inset:-5px;border-radius:15px;background:conic-gradient(#ffd23f calc(var(--p)*1turn),transparent 0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:3px;pointer-events:none}
 #lives.many{gap:1px}#lives.many svg{width:14px;height:14px}
 .legend canvas[data-t^="CO:"]{background:none}
 
@@ -307,7 +302,7 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
     </div>
   </div>
   <div id="fx"></div>
-  <div id="inv"><div id="invP" role="menu" aria-label="Comodines exclusivos"></div><button id="invB" aria-label="Abrir comodines exclusivos" aria-expanded="false"><svg viewBox="0 0 24 24"><path fill="#ffd23f" stroke="#7a4a00" stroke-width="1.2" stroke-linejoin="round" d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.1l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><b id="invN">0</b></button></div>
+  <div id="inv" role="toolbar" aria-label="Comodines exclusivos"></div>
 
   <div class="ov" id="pause">
     <div class="card">
@@ -846,7 +841,7 @@ function findSpot(){
   for(let i=0;i<16;i++){const x=rnd(a.x0,a.x1),y=rnd(a.y0,a.y1);let md=1e9;
     for(const o of bombs)md=Math.min(md,Math.hypot(o.x-x,o.y-y));for(const o of cos)md=Math.min(md,Math.hypot(o.x-x,o.y-y));
     if(Math.abs(y-Z[1])<R*.9||Math.abs(y-Z[2])<R*.9)md*=.6;
-    if(x>W-R*3.2&&y>H-safeB-R*3.4)md*=.2;
+    if(x>W-R*2.9&&y>H-safeB-R*6.6)md*=.2;
     if(md>R*2.8)return{x,y};if(md>bd){bd=md;best={x,y}}}
   return best;
 }
@@ -865,7 +860,7 @@ function banner(t,sub,col){S.banner={t,sub,col,l:1.9,L:1.9}}
 function reset(){
   for(const [id] of held)held.delete(id);
   bombs.length=0;cos.length=0;parts.length=0;rings.length=0;flashes.length=0;pops.length=0;
-  Object.assign(S,{score:0,lives:maxLives(),sorted:0,level:1,streak:0,maxStreak:0,mult:1,spawnT:.6,coT:rnd(14,19),cleanPause:0,fx:{slow:0,freeze:0,double:0,shield:0},shake:0,hurt:0,banner:null,startBest:S.best});Inv.open(false);
+  Object.assign(S,{score:0,lives:maxLives(),sorted:0,level:1,streak:0,maxStreak:0,mult:1,spawnT:.6,coT:rnd(14,19),cleanPause:0,fx:{slow:0,freeze:0,double:0,shield:0},shake:0,hurt:0,banner:null,startBest:S.best});
 }
 function start(){A.init();if(run&&!run.done)endRun();reset();run=newRun();Missions.ensure();S.state='play';nav(null);show(null);hud();ui.coins();banner('¡A CLASIFICAR!','Rojas · Amarillas · Azules','#fff')}
 function show(id){for(const o of['pause'])$(o).classList.toggle('on',o===id)}
@@ -919,7 +914,7 @@ function activate(k,b){
   checkRecord();hud();
 }
 function loseLife(x,y,txt){
-  if(S.fx.shield>0){S.streak=0;S.mult=1;pop(x,y,'¡ESCUDO!','#ffd23f',22);rings.push({x,y,r:R*.6,max:R*2.6,l:.45,L:.45,c:'#ffd23f',w:6});hud();return}
+  if(S.fx.shield>0){S.streak=0;S.mult=1;rings.push({x,y,r:R*.6,max:R*2.6,l:.45,L:.45,c:'#ffd23f',w:6});hud();return}
   S.lives--;S.streak=0;S.mult=1;S.hurt=.55;if(!reduced)S.shake=Math.max(S.shake,18);
   pop(x,y,txt,'#ffdddd',20);A.bad();try{P.set.vib&&navigator.vibrate&&navigator.vibrate(140)}catch(e){}
   hud();if(S.lives<=0)die();
@@ -945,7 +940,7 @@ function hud(){
 let fxAcc=0;
 function fxHud(dt){fxAcc+=dt;if(fxAcc<.1)return;fxAcc=0;
   const names={slow:'Lento',freeze:'Congelado',double:'Puntos x2',shield:'Escudo'},durs={slow:FX.slow.dur,freeze:FX.freeze.dur,double:FX.double.dur,shield:SHIELD_SECONDS};let h='';
-  if(S.state==='play'||S.state==='pause')for(const k in S.fx)if(S.fx[k]>0)h+=`<div class="chip${k==='shield'?' gold':''}">${names[k]} ${Math.ceil(S.fx[k])}s<i style="width:${S.fx[k]/durs[k]*100}%"></i></div>`;
+  if(S.state==='play'||S.state==='pause')for(const k in S.fx)if(S.fx[k]>0&&k!=='shield')h+=`<div class="chip${k==='shield'?' gold':''}">${names[k]} ${Math.ceil(S.fx[k])}s<i style="width:${S.fx[k]/durs[k]*100}%"></i></div>`;
   $('fx').innerHTML=h;$('score').classList.toggle('dbl',S.fx.double>0);
 }
 function muteIco(){$('sndB').textContent='Sonido: '+(A.on?'sí':'no')}
@@ -1021,15 +1016,15 @@ function drawCO(c){
   const blinkOff=c.life<2.2&&Math.sin(c.life*22)<0;
   ctx.save();ctx.translate(c.x,c.y+Math.sin(c.ph*3)*3);ctx.rotate(Math.sin(c.ph*2)*.12);ctx.scale(s,s);
   ctx.globalAlpha=blinkOff?.4:1;
-  const sz=R*1.3;
+  const sz=R*1.05;
   // aura
   const fcol=FX[c.kind].col;ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.5+.3*Math.sin(c.ph*6);ctx.strokeStyle=fcol;ctx.lineWidth=3;
   ctx.save();ctx.scale(1.35+.1*Math.sin(c.ph*6),1.35+.1*Math.sin(c.ph*6));triPath(ctx,sz);ctx.stroke();ctx.restore();
   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=blinkOff?.4:1;
   coShape(ctx,sz,c.kind,true);
   ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(-sz*.7,sz*.95,sz*1.4,5);ctx.fillStyle=fcol;ctx.fillRect(-sz*.7,sz*.95,sz*1.4*clamp(c.life/c.L,0,1),5);
-  ctx.rotate(-Math.sin(c.ph*2)*.12);{const lb=FX[c.kind].s;ctx.font='11px Bungee, Rubik, sans-serif';const tw=ctx.measureText(lb).width+12,ly=sz*.95+16;
-    ctx.fillStyle='rgba(5,6,12,.82)';ctx.beginPath();ctx.roundRect?ctx.roundRect(-tw/2,ly-9,tw,18,9):ctx.rect(-tw/2,ly-9,tw,18);ctx.fill();ctx.strokeStyle=fcol;ctx.lineWidth=1.5;ctx.stroke();
+  ctx.rotate(-Math.sin(c.ph*2)*.12);{const lb=FX[c.kind].s;ctx.font='10px Bungee, Rubik, sans-serif';const tw=ctx.measureText(lb).width+10,ly=sz*.95+14;
+    ctx.fillStyle='rgba(5,6,12,.82)';ctx.beginPath();ctx.roundRect?ctx.roundRect(-tw/2,ly-8,tw,16,8):ctx.rect(-tw/2,ly-8,tw,16);ctx.fill();ctx.strokeStyle=fcol;ctx.lineWidth=1.5;ctx.stroke();
     ctx.fillStyle=fcol;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(lb,0,ly+1)}
   ctx.restore();ctx.globalAlpha=1;
 }
@@ -1312,25 +1307,22 @@ function drawItemArt(c,it,t){
 }
 
 /* ---------- exclusive wildcards: inventory used whenever the player wants ---------- */
-const Inv={shown:false,isOpen:false,
-  total(){return EXCLK.reduce((a,k)=>a+P.inv[k],0)},
-  sync(){const on=S.state==='play'||S.state==='pause';if(on!==this.shown){this.shown=on;if(on)this.badge();$('inv').classList.toggle('on',on);if(!on)this.open(false)}},
-  badge(){const n=this.total(),b=$('invN');b.textContent=n;b.classList.toggle('z',!n)},
-  render(){this.badge();const any=this.total()>0;
-    $('invP').innerHTML=EXCLK.map(k=>{const e=EXCL[k],n=P.inv[k],dis=!n||S.state!=='play'||(k==='heart'&&S.lives>=maxLives());
-      return `<button data-use="${k}"${dis?' disabled':''} title="${esc(e.d)}">${e.svg}<span>${esc(e.n)}</span><b>x${n}</b></button>`}).join('')+(any?'':'<div class="none">No tienes comodines exclusivos. Cómpralos en la Tienda → Exclusivos.</div>')},
-  open(v){this.isOpen=v==null?!this.isOpen:v;$('inv').classList.toggle('open',this.isOpen);$('invB').setAttribute('aria-expanded',this.isOpen);if(this.isOpen)this.render()},
+const Inv={shown:false,built:false,
+  build(){if(this.built)return;this.built=true;$('inv').innerHTML=EXCLK.map(k=>`<button data-use="${k}" aria-label="${esc(EXCL[k].n)}: ${esc(EXCL[k].d)}" title="${esc(EXCL[k].n)}: ${esc(EXCL[k].d)}">${EXCL[k].svg}<b>0</b></button>`).join('')},
+  sync(){const on=S.state==='play'||S.state==='pause';if(on!==this.shown){this.shown=on;$('inv').classList.toggle('on',on)}if(on)this.render()},
+  render(){this.build();for(const k of EXCLK){const el=$('inv').querySelector(`[data-use="${k}"]`),n=P.inv[k],act=k==='shield'&&S.fx.shield>0;
+    const dis=!n||S.state!=='play'||(k==='heart'&&S.lives>=maxLives());if(el.disabled!==dis)el.disabled=dis;
+    const t=String(n);if(el.lastChild.textContent!==t)el.lastChild.textContent=t;
+    el.classList.toggle('act',act);if(act)el.style.setProperty('--p',(S.fx.shield/SHIELD_SECONDS).toFixed(3))}},
   use(k){if(S.state!=='play'||!EXCL[k]||P.inv[k]<=0)return;
-    if(k==='heart'&&S.lives>=maxLives()){toast('Ya tienes todas tus vidas');return}
+    if(k==='heart'&&S.lives>=maxLives())return;
     P.inv[k]--;Save.write();A.power();
-    if(k==='shield'){S.fx.shield=SHIELD_SECONDS;pop(W/2+R,mid,'¡ESCUDO ACTIVADO!','#ffd23f',26)}
-    else if(k==='magnet'){let n=0;for(const o of bombs.slice()){if(o.sinking)continue;if(o.held!=null){held.delete(o.held);o.held=null}
-        let b=baskets.find(q=>q.key===o.type);if(!b){b=baskets[0];for(const q of baskets)if(Math.abs(q.cy-o.y)<Math.abs(b.cy-o.y))b=q}success(o,b);n++}
-      pop(W/2+R,mid,n?'¡IMÁN! '+n+' BOMBAS':'¡IMÁN!','#ffd23f',26)}
-    else if(k==='heart'){S.lives=Math.min(maxLives(),S.lives+1);pop(W/2+R,mid,'+1 VIDA','#ff5c7a',28);hud()}
-    this.open(false);this.badge()}};
-$('invB').addEventListener('click',e=>{e.stopPropagation();A.pick();Inv.open()});
-$('invP').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(b&&!b.disabled)Inv.use(b.dataset.use)});
+    if(k==='shield'){S.fx.shield=SHIELD_SECONDS}
+    else if(k==='magnet'){for(const o of bombs.slice()){if(o.sinking)continue;if(o.held!=null){held.delete(o.held);o.held=null}
+        let b=baskets.find(q=>q.key===o.type);if(!b){b=baskets[0];for(const q of baskets)if(Math.abs(q.cy-o.y)<Math.abs(b.cy-o.y))b=q}success(o,b)}}
+    else if(k==='heart'){S.lives=Math.min(maxLives(),S.lives+1);hud()}
+    this.render()}};
+$('inv').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(b&&!b.disabled)Inv.use(b.dataset.use)});
 
 /* ---------- shop ---------- */
 const Shop={tab:'excl',pending:null,pendT:0,anim:[],raf:0,
@@ -1368,7 +1360,7 @@ const Shop={tab:'excl',pending:null,pendT:0,anim:[],raf:0,
     if(this.pending!==key){this.pending=key;clearTimeout(this.pendT);this.pendT=setTimeout(()=>{this.pending=null;if(cur==='shop')this.render()},3500);this.render();return}
     this.pending=null;clearTimeout(this.pendT);
     if(key==='life'){if(P.extraLives>=EXTRA_LIVES_MAX||!Eco.spend(price))return;P.extraLives++;Save.write();A.buy&&A.buy();coinBurst(btn);toast('¡Vida extra! Ahora empiezas con '+maxLives()+' vidas');hearts()}
-    else{const k=key.slice(2);if(!Eco.spend(price))return;P.inv[k]++;Save.write();A.buy&&A.buy();coinBurst(btn);toast(EXCL[k].n+' añadido al inventario ('+P.inv[k]+')');Inv.badge()}
+    else{const k=key.slice(2);if(!Eco.spend(price))return;P.inv[k]++;Save.write();A.buy&&A.buy();coinBurst(btn);toast(EXCL[k].n+' añadido al inventario ('+P.inv[k]+')');Inv.render()}
     this.render()},
   tap(id,btn){if(id==='life'||id.startsWith('x:'))return this.premTap(id,btn);const it=ITEM[id];if(!it)return;const own=P.owned.includes(id);
     if(own){if(it.slot!=='pack'&&P.eq[it.slot]!==id){P.eq[it.slot]=id;Save.write();applyCosmetics();A.pick();toast(it.n+' equipado');this.render()}return}
