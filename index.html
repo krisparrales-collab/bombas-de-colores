@@ -476,6 +476,14 @@ const SLOTN={excl:'★ Exclusivos',lives:'♥ Vidas',bask:'Cestas',bomb:'Bombas'
 const SPAWN_INTERVAL_START=2.0;   // fase 1
 const SPAWN_INTERVAL_FACTOR=0.93; // cada fase multiplica el intervalo por esto (0.93 = 7 % más rápido por fase)
 const SPAWN_INTERVAL_MIN=0.40;    // límite: nunca salen más rápido que esto (se alcanza en la fase 23)
+/* Ayuda en las primeras fases: es máxima en la fase 1 y se va apagando poco a poco
+   hasta desaparecer en RAMP_END_PHASE; desde ahí todo queda exactamente como antes */
+const RAMP_END_PHASE=9;        // fase en la que se vuelve al ritmo normal
+const PHASE_LEN_BASE=8;        // bombas clasificadas por fase (ritmo normal)
+const PHASE_LEN_EXTRA=4;       // bombas de más que dura la fase 1 (12 en vez de 8)
+const FUSE_EXTRA=0.8;          // segundos de mecha de más en la fase 1
+const SPAWN_EXTRA=0.20;        // en la fase 1 las bombas salen un 20 % antes (intervalo x0.80)
+const MAX_BOMBS_EXTRA=1;       // bombas de más permitidas a la vez en pantalla al principio
 /* Vidas */
 const BASE_LIVES=3;                          // vidas con las que se empieza sin compras
 const EXTRA_LIFE_PRICES=[6000,8000,10000];   // precio de la 1.ª, 2.ª y 3.ª vida extra permanente
@@ -568,7 +576,11 @@ const FX={slow:{n:'RALENTIZACIÓN',s:'LENTO',d:'Las mechas arden más despacio d
   clean:{n:'LIMPIEZA',s:'LIMPIAR',d:'Quita todas las bombas de la pantalla',col:'#eef3ff'}};
 const FXK=Object.keys(FX);
 const spawnInterval=L=>Math.max(SPAWN_INTERVAL_MIN,SPAWN_INTERVAL_START*Math.pow(SPAWN_INTERVAL_FACTOR,L-1));
-const params=L=>{const k=L-1;return{fuse:Math.max(2.1,5.2-k*.26),iv:spawnInterval(L),max:Math.min(16,2+L),black:L<3?0:Math.min(.3,.07+(L-3)*.025),dbl:L<5?0:Math.min(.45,(L-4)*.06)}};
+// peso de la ayuda inicial: 1 en la fase 1, baja suavemente (curva coseno) hasta 0 en RAMP_END_PHASE
+const rampW=L=>L>=RAMP_END_PHASE?0:.5*(1+Math.cos(Math.PI*(L-1)/(RAMP_END_PHASE-1)));
+const phaseLen=L=>Math.round(PHASE_LEN_BASE+PHASE_LEN_EXTRA*rampW(L));
+function phaseFor(n){let L=1,need=phaseLen(1);while(n>=need){n-=need;L++;need=phaseLen(L)}return L}
+const params=L=>{const k=L-1,w=rampW(L);return{fuse:Math.max(2.1,5.2-k*.26)+FUSE_EXTRA*w,iv:spawnInterval(L)*(1-SPAWN_EXTRA*w),max:Math.min(16,2+L+Math.round(MAX_BOMBS_EXTRA*w)),black:L<3?0:Math.min(.3,.07+(L-3)*.025),dbl:L<5?0:Math.min(.45,(L-4)*.06)}};
 
 /* ---------- fuse geometry (units of R) ---------- */
 const FUSE=[];{const p=[[.86,-.86],[1.12,-1.22],[.68,-1.42],[1.06,-1.68]];for(let i=0;i<=20;i++){const t=i/20,u=1-t;
@@ -894,7 +906,7 @@ function success(o,b){
   if(S.mult>pm){const cs=EQ('combo');pop(W/2+R,mid,'COMBO x'+S.mult,cs==='rain'?`hsl(${(S.t*140)%360},100%,65%)`:COMBO_COL[cs]||'#ffd60a',30)}
   sparkle(b.cx,b.y+b.h*.15,o.type==='N'?'#ffd60a':b.col);
   A.good(S.streak);
-  const L=1+Math.floor(S.sorted/8);if(L>S.level){S.level=L;banner('FASE '+L,L%3===0?'¡Más bombas negras!':'Mechas más cortas',  '#ffd60a');A.level()}
+  const L=phaseFor(S.sorted);if(L>S.level){S.level=L;banner('FASE '+L,L%3===0?'¡Más bombas negras!':'Mechas más cortas',  '#ffd60a');A.level()}
   if(S.score>S.best){S.best=S.score}
   bombReward(o,b);checkRecord();
   hud();
@@ -910,7 +922,7 @@ function activate(k,b){
   sparkle(b.cx,b.y+b.h*.15,f.col,24);
   A.power();
   if(S.score>S.best)S.best=S.score;
-  const L=1+Math.floor(S.sorted/8);if(L>S.level){S.level=L}
+  const L=phaseFor(S.sorted);if(L>S.level){S.level=L}
   checkRecord();hud();
 }
 function loseLife(x,y,txt){
@@ -1563,7 +1575,7 @@ let booted=false;const go=()=>{if(booted)return;booted=true;boot()};
 setTimeout(go,1500);
 if(document.fonts)document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{if(booted){lastKey='';layout();drawLegend()}});
 if(document.fonts)document.fonts.ready.then(()=>{if(booted){lastKey='';layout();drawLegend()}});
-window.__bombas={S,bombs,cos,baskets,release,held,P,Save,Missions,Wheel,Shop,Prog,ITEM,nav,start,Inv,spawnInterval,maxLives,SPAWN_INTERVAL_MIN,get run(){return run}};
+window.__bombas={S,bombs,cos,baskets,release,held,P,Save,Missions,Wheel,Shop,Prog,ITEM,nav,start,Inv,spawnInterval,maxLives,params,phaseLen,phaseFor,SPAWN_INTERVAL_MIN,get run(){return run}};
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
