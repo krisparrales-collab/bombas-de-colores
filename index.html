@@ -64,6 +64,7 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;disp
 #fx{position:absolute;z-index:2;right:10px;display:flex;flex-direction:column;gap:5px;align-items:flex-end;pointer-events:none}
 .chip{position:relative;overflow:hidden;font:12px/1 Bungee,sans-serif;padding:6px 9px 8px;border-radius:8px;background:rgba(4,30,0,.7);color:var(--g);border:1px solid rgba(57,255,20,.5)}
 .chip i{position:absolute;left:0;bottom:0;height:3px;background:var(--g)}
+.chip.gold{color:#ffd23f;border-color:rgba(255,210,63,.6);background:rgba(40,28,0,.75)}.chip.gold i{background:#ffd23f}
 .ov{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);background:radial-gradient(circle at 50% 30%,rgba(20,10,30,.72),rgba(3,3,8,.93));}
 .ov.on{display:flex}
 .card{width:100%;max-width:400px;text-align:center;max-height:100%;overflow:auto}
@@ -180,6 +181,37 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
 .buy.lock,.buy.poor{background:rgba(255,255,255,.08);color:#9a9db5;box-shadow:none}
 .buy.conf{background:linear-gradient(#6bff45,#1fae0a);color:#052b00;box-shadow:0 3px 0 #0b5a00;font-size:13px}
 .buy:disabled{cursor:default}
+/* exclusivos + vidas */
+.item.prem{position:relative;grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding:12px;background:linear-gradient(135deg,rgba(255,206,60,.16),rgba(120,60,0,.25));border:2px solid #ffcf3a;box-shadow:0 0 18px rgba(255,200,40,.35),inset 0 0 14px rgba(255,220,90,.15);overflow:hidden}
+.item.prem::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,240,180,.28) 50%,transparent 65%);transform:translateX(-100%);animation:shine 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.item.prem .pi{flex:0 0 74px;height:74px;border-radius:18px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3a2a08,#120c02);border:2px solid #ffd75a;box-shadow:0 0 14px rgba(255,210,60,.5)}
+.item.prem .pi svg{width:48px;height:48px}
+.item.prem .pt{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+.item.prem .pt b{color:#ffe07a}
+.item.prem .own{font-size:12.5px;font-weight:800;color:#ffe9a8}
+.item.prem .buy{min-height:40px;font-size:13.5px}
+.item.prem .buy.poor{flex-direction:column;gap:3px;font-size:12px}
+.item.prem .buy.poor small{font:800 12px Rubik,sans-serif;color:#ff8a8a}
+.premtag{display:inline-block;align-self:flex-start;font:10px/1 Bungee,sans-serif;letter-spacing:.06em;color:#3b2200;background:linear-gradient(#ffe680,#f0a800);padding:4px 7px;border-radius:6px}
+.shopnote{grid-column:1/-1;margin:0;font-size:13px;color:#c9cbe0;line-height:1.35}
+/* inventario en partida */
+#inv{position:absolute;z-index:3;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);display:none;flex-direction:column;align-items:flex-end;gap:8px}
+#inv.on{display:flex}
+#invB{position:relative;width:48px;height:48px;border-radius:50%;border:2px solid #ffd75a;background:radial-gradient(circle at 35% 30%,#5a4210,#1a1204);box-shadow:0 0 12px rgba(255,200,40,.45),0 3px 0 rgba(0,0,0,.4);display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation}
+#invB svg{width:26px;height:26px}
+#invB b{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ffd23f;color:#3b2200;font:12px/20px Bungee,sans-serif;text-align:center}
+#invB b.z{background:#555a70;color:#dfe1ee}
+#invP{display:none;flex-direction:column;gap:6px;padding:8px;border-radius:16px;background:rgba(12,10,4,.88);border:2px solid #ffd75a;box-shadow:0 0 16px rgba(255,200,40,.35)}
+#inv.open #invP{display:flex}
+#invP button{display:flex;align-items:center;gap:8px;min-width:150px;height:44px;padding:0 10px;border-radius:11px;border:1px solid rgba(255,215,90,.5);background:rgba(255,215,90,.1);color:#fff;font:800 14px Rubik,sans-serif;cursor:pointer;touch-action:manipulation}
+#invP button svg{width:26px;height:26px;flex:0 0 26px}
+#invP button span{flex:1;text-align:left}
+#invP button b{font:13px Bungee,sans-serif;color:#ffd23f}
+#invP button:disabled{opacity:.4;cursor:default}
+#invP .none{font-size:12.5px;color:#d9d3b8;max-width:170px;line-height:1.3;margin:2px}
+#lives.many{gap:1px}#lives.many svg{width:14px;height:14px}
+.legend canvas[data-t^="CO:"]{background:none}
 
 /* missions */
 .misc{background:rgba(255,255,255,.07);border-radius:16px;padding:12px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;margin-bottom:10px;align-items:center;animation:fadeup .3s ease both}
@@ -275,6 +307,7 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
     </div>
   </div>
   <div id="fx"></div>
+  <div id="inv"><div id="invP" role="menu" aria-label="Comodines exclusivos"></div><button id="invB" aria-label="Abrir comodines exclusivos" aria-expanded="false"><svg viewBox="0 0 24 24"><path fill="#ffd23f" stroke="#7a4a00" stroke-width="1.2" stroke-linejoin="round" d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.1l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z"/></svg><b id="invN">0</b></button></div>
 
   <div class="ov" id="pause">
     <div class="card">
@@ -352,9 +385,10 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
         <div><canvas data-t="Y" width="96" height="96"></canvas><p style="margin:0"><b>Bomba amarilla</b><span>A la cesta amarilla (centro) · +1 moneda</span></p></div>
         <div><canvas data-t="B" width="96" height="96"></canvas><p style="margin:0"><b>Bomba azul</b><span>A la cesta azul (abajo) · +1 moneda</span></p></div>
         <div><canvas data-t="N" width="96" height="96"></canvas><p style="margin:0"><b>Bomba negra</b><span>A cualquier cesta. ¡Mecha muy corta! · +2 monedas</span></p></div>
-        <div><canvas data-t="CO" width="96" height="96"></canvas><p style="margin:0"><b>Comodín</b><span>Mételo en una cesta para activar su poder</span></p></div>
+        <div><canvas data-t="CO:slow" width="96" height="96"></canvas><p style="margin:0"><b>Comodín Lento</b><span>Las mechas arden más despacio 7 s</span></p></div><div><canvas data-t="CO:blast" width="96" height="96"></canvas><p style="margin:0"><b>Comodín Boom</b><span>Todas las bombas estallan sin hacerte daño · bonus</span></p></div><div><canvas data-t="CO:time" width="96" height="96"></canvas><p style="margin:0"><b>Comodín +Tiempo</b><span>+3 s en la mecha de todas las bombas</span></p></div><div><canvas data-t="CO:freeze" width="96" height="96"></canvas><p style="margin:0"><b>Comodín Hielo</b><span>Las mechas se detienen 4 s</span></p></div><div><canvas data-t="CO:double" width="96" height="96"></canvas><p style="margin:0"><b>Comodín x2 Puntos</b><span>Puntos dobles durante 10 s</span></p></div><div><canvas data-t="CO:clean" width="96" height="96"></canvas><p style="margin:0"><b>Comodín Limpiar</b><span>Despeja la pantalla de bombas</span></p></div>
       </div>
       <div class="rew"><div class="ln"><span>Combo: cada 5 aciertos seguidos</span><b>x2 · x3 · x5</b></div><div class="ln"><span>10 seguidas</span><b>+5</b></div><div class="ln"><span>25 seguidas</span><b>+15</b></div><div class="ln"><span>50 seguidas</span><b>+30</b></div><div class="ln"><span>Superar tu récord</span><b>+20</b></div></div>
+      <p class="lead" style="text-align:left;font-size:14px">Mete un comodín en cualquier cesta para activarlo. Pasa el ratón por encima o mantenlo pulsado para ver lo que hace. Los comodines <b>exclusivos</b> (Escudo, Imán y Corazón) se compran en la Tienda y se usan cuando quieras con el botón de la estrella, abajo a la derecha.</p>
       <p class="lead" style="text-align:left;font-size:14px">El combo multiplica los puntos y las monedas de cada bomba. Las bonificaciones por racha y récord no se multiplican. Si fallas, el combo vuelve a x1.</p>
     </div>
   </section>
@@ -440,12 +474,35 @@ const ITEMS=[
 ];
 const ITEM={};for(const i of ITEMS)ITEM[i.id]=i;
 const SLOTS=['bask','bomb','boom','combo','bg'];
-const SLOTN={bask:'Cestas',bomb:'Bombas',boom:'Explosiones',combo:'Combos',bg:'Fondos',pack:'Legendario'};
+const SLOTN={excl:'★ Exclusivos',lives:'♥ Vidas',bask:'Cestas',bomb:'Bombas',boom:'Explosiones',combo:'Combos',bg:'Fondos',pack:'Legendario'};
+
+/* ================= AJUSTES FÁCILES DE CAMBIAR ================= */
+/* Ritmo de salida de las bombas: segundos entre una bomba y la siguiente */
+const SPAWN_INTERVAL_START=2.0;   // fase 1
+const SPAWN_INTERVAL_FACTOR=0.93; // cada fase multiplica el intervalo por esto (0.93 = 7 % más rápido por fase)
+const SPAWN_INTERVAL_MIN=0.40;    // límite: nunca salen más rápido que esto (se alcanza en la fase 23)
+/* Vidas */
+const BASE_LIVES=3;                          // vidas con las que se empieza sin compras
+const EXTRA_LIFE_PRICES=[6000,8000,10000];   // precio de la 1.ª, 2.ª y 3.ª vida extra permanente
+const EXTRA_LIVES_MAX=EXTRA_LIFE_PRICES.length; // máximo de vidas extra (añade un precio para subirlo)
+/* Comodines exclusivos (se guardan en el inventario y se usan cuando quieras) */
+const EXCL_PRICE={shield:10000,magnet:12000,heart:15000};
+const SHIELD_SECONDS=15;
+/* ============================================================== */
+const EXCL={
+  shield:{n:'Escudo',d:'Durante '+SHIELD_SECONDS+' s ninguna bomba te quita vidas.',sh:'Sin perder vidas '+SHIELD_SECONDS+' s',
+    svg:'<svg viewBox="0 0 24 24"><path fill="#ffd23f" stroke="#fff6c8" stroke-width="1.4" stroke-linejoin="round" d="M12 2l8 3v6.2c0 5-3.4 9-8 10.8C7.4 20.2 4 16.2 4 11.2V5z"/><path fill="none" stroke="#7a4a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12l2.4 2.4L15.8 9.5"/></svg>'},
+  magnet:{n:'Imán',d:'Mete al instante todas las bombas de la pantalla en su cesta, con sus puntos y monedas.',sh:'Clasifica todo',
+    svg:'<svg viewBox="0 0 24 24"><path fill="none" stroke="#ff3b4a" stroke-width="4.2" d="M6 3v8a6 6 0 0 0 12 0V3"/><path stroke="#f2f4ff" stroke-width="4.2" d="M6 3v3.4M18 3v3.4"/><path fill="none" stroke="#ffd23f" stroke-width="1.4" stroke-linecap="round" d="M2 15l2-1M22 15l-2-1M12 21.5v1.5"/></svg>'},
+  heart:{n:'Corazón',d:'Recupera 1 vida en la partida (sin pasar de tu máximo).',sh:'+1 vida',
+    svg:'<svg viewBox="0 0 24 24"><path fill="#ff2d55" stroke="#ffd23f" stroke-width="1.6" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/><path fill="#fff" d="M11 9h2v2h2v2h-2v2h-2v-2H9v-2h2z"/></svg>'}};
+const EXCLK=Object.keys(EXCL);
+const LIFE_SVG='<svg viewBox="0 0 24 24"><path fill="#ff2d55" stroke="#ffd23f" stroke-width="1.6" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/><text x="12" y="14.6" text-anchor="middle" font-family="Bungee,sans-serif" font-size="8" fill="#fff">+1</text></svg>';
 
 /* ---------- save: everything the player earns, kept on this device ---------- */
 const SKEY='bombas.save.v1';
 function defSave(){const eq={};for(const s of SLOTS)eq[s]=s+'_classic';
-  return{v:1,coins:0,xp:0,lv:1,best:0,owned:SLOTS.map(s=>s+'_classic'),eq,mis:null,lastSpin:0,set:{sound:true,vib:true,intro:true,lowfx:false},stats:{games:0,sorted:0,earned:0,time:0}}}
+  return{v:1,coins:0,xp:0,lv:1,best:0,owned:SLOTS.map(s=>s+'_classic'),eq,mis:null,lastSpin:0,inv:{shield:0,magnet:0,heart:0},extraLives:0,set:{sound:true,vib:true,intro:true,lowfx:false},stats:{games:0,sorted:0,earned:0,time:0}}}
 const Save={d:null,t:0,ok:true,
   load(){
     let d=null;try{d=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){d=null}
@@ -457,6 +514,8 @@ const Save={d:null,t:0,ok:true,
     o.coins=int(o.coins,0);o.xp=int(o.xp,0);o.lv=int(o.lv,1);o.best=int(o.best,0);o.lastSpin=+o.lastSpin||0;
     o.owned=[...new Set([...(Array.isArray(o.owned)?o.owned:[]),...defSave().owned])].filter(id=>ITEM[id]);
     for(const i of ITEMS)if(i.lv&&i.lv<=o.lv&&!o.owned.includes(i.id))o.owned.push(i.id);
+    const inv={};for(const k of EXCLK)inv[k]=int(d.inv&&d.inv[k],0);o.inv=inv;
+    o.extraLives=Math.min(EXTRA_LIVES_MAX,int(o.extraLives,0));
     o.eq=Object.assign(defSave().eq,d.eq&&typeof d.eq==='object'?d.eq:{});
     for(const s of SLOTS)if(!ITEM[o.eq[s]]||ITEM[o.eq[s]].slot!==s||!o.owned.includes(o.eq[s]))o.eq[s]=s+'_classic';
     this.d=o;this.write();return o},
@@ -505,10 +564,16 @@ const S={state:'menu',score:0,best:P.best,startBest:0,lives:3,sorted:0,level:1,s
 const bombs=[],cos=[],rings=[],flashes=[],pops=[],held=new Map();
 const baskets=[{key:'R',name:'ROJAS',col:'#ff3b30',light:'#ff8a6a',bg:['#ff7b2c','#d3182a'],wm:'ROJA'},{key:'Y',name:'AMARILLAS',col:'#ffd000',light:'#fff27a',bg:['#ffd84a','#f29a00'],wm:'AMARILLA'},{key:'B',name:'AZULES',col:'#2f86ff',light:'#7fd0ff',bg:['#1d74ff','#08257f'],wm:'AZUL'}];
 const COL={R:['#ffb39c','#f0242d','#560208'],Y:['#fff8c4','#ffc400','#6e4300'],B:['#b0e0ff','#1d6bff','#061858'],N:['#8a8e99','#26282f','#020203']};
-const FX={slow:{n:'RALENTIZACIÓN',d:'Mechas más lentas 7 s',dur:7},blast:{n:'EXPLOSIÓN TOTAL',d:'Todas estallan sin daño · bonus'},time:{n:'TIEMPO EXTRA',d:'+3 s en todas las mechas'},
-  freeze:{n:'CONGELACIÓN',d:'Mechas detenidas 4 s',dur:4},double:{n:'DOBLE PUNTUACIÓN',d:'Puntos x2 durante 10 s',dur:10},clean:{n:'LIMPIEZA',d:'Pantalla despejada'}};
+// Cada comodín: nombre (n), etiqueta corta visible (s), descripción (d), color propio (col)
+const FX={slow:{n:'RALENTIZACIÓN',s:'LENTO',d:'Las mechas arden más despacio durante 7 s',dur:7,col:'#b07bff'},
+  blast:{n:'EXPLOSIÓN TOTAL',s:'BOOM',d:'Todas las bombas estallan sin quitarte vidas y ganas bonus',col:'#ff6a1a'},
+  time:{n:'TIEMPO EXTRA',s:'+TIEMPO',d:'Suma 3 s a la mecha de todas las bombas',col:'#7dff3a'},
+  freeze:{n:'CONGELACIÓN',s:'HIELO',d:'Las mechas se detienen durante 4 s',dur:4,col:'#3fd8ff'},
+  double:{n:'DOBLE PUNTUACIÓN',s:'x2 PUNTOS',d:'Puntos dobles durante 10 s',dur:10,col:'#ff4fb8'},
+  clean:{n:'LIMPIEZA',s:'LIMPIAR',d:'Quita todas las bombas de la pantalla',col:'#eef3ff'}};
 const FXK=Object.keys(FX);
-const params=L=>{const k=L-1;return{fuse:Math.max(2.1,5.2-k*.26),iv:Math.max(.42,2.0-k*.14),max:Math.min(16,2+L),black:L<3?0:Math.min(.3,.07+(L-3)*.025),dbl:L<5?0:Math.min(.45,(L-4)*.06)}};
+const spawnInterval=L=>Math.max(SPAWN_INTERVAL_MIN,SPAWN_INTERVAL_START*Math.pow(SPAWN_INTERVAL_FACTOR,L-1));
+const params=L=>{const k=L-1;return{fuse:Math.max(2.1,5.2-k*.26),iv:spawnInterval(L),max:Math.min(16,2+L),black:L<3?0:Math.min(.3,.07+(L-3)*.025),dbl:L<5?0:Math.min(.45,(L-4)*.06)}};
 
 /* ---------- fuse geometry (units of R) ---------- */
 const FUSE=[];{const p=[[.86,-.86],[1.12,-1.22],[.68,-1.42],[1.06,-1.68]];for(let i=0;i<=20;i++){const t=i/20,u=1-t;
@@ -724,13 +789,14 @@ function boomPreview(c,w,h,t,style){
 function triPath(c,s){c.beginPath();c.moveTo(0,-s);c.lineTo(s*.98,s*.66);c.lineTo(-s*.98,s*.66);c.closePath()}
 function coShape(c,s,kind,glow){
   c.lineJoin='round';
-  if(glow){c.shadowColor='#39ff14';c.shadowBlur=s*.9}
-  const g=c.createLinearGradient(0,-s,0,s*.7);g.addColorStop(0,'#c8ff8a');g.addColorStop(.5,'#45ff1a');g.addColorStop(1,'#14b80a');
-  triPath(c,s);c.fillStyle=g;c.fill();c.shadowBlur=0;c.lineWidth=s*.12;c.strokeStyle='#eaffd8';c.stroke();
+  const col=(FX[kind]&&FX[kind].col)||'#39ff14';
+  if(glow){c.shadowColor=col;c.shadowBlur=s*.9}
+  const g=c.createLinearGradient(0,-s,0,s*.7);g.addColorStop(0,shade(col,.6));g.addColorStop(.5,col);g.addColorStop(1,shade(col,-.4));
+  triPath(c,s);c.fillStyle=g;c.fill();c.shadowBlur=0;c.lineWidth=s*.12;c.strokeStyle=shade(col,.8);c.stroke();
   c.save();c.translate(0,s*.2);coIcon(c,kind,s*.46);c.restore();
 }
 function coIcon(c,k,s){
-  c.fillStyle=c.strokeStyle='#073d00';c.lineWidth=s*.2;c.lineCap='round';c.lineJoin='round';
+  c.fillStyle=c.strokeStyle=shade((FX[k]&&FX[k].col)||'#39ff14',-.78);c.lineWidth=s*.2;c.lineCap='round';c.lineJoin='round';
   c.font=`${Math.round(s*1.05)}px Bungee, Rubik, sans-serif`;c.textAlign='center';c.textBaseline='middle';
   if(k==='slow'){c.beginPath();c.moveTo(-s*.5,-s*.65);c.lineTo(s*.5,-s*.65);c.lineTo(-s*.5,s*.65);c.lineTo(s*.5,s*.65);c.closePath();c.fill()}
   else if(k==='blast'){c.beginPath();for(let i=0;i<16;i++){const a=i/16*TAU,r=i%2?s*.32:s*.75;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fill()}
@@ -780,6 +846,7 @@ function findSpot(){
   for(let i=0;i<16;i++){const x=rnd(a.x0,a.x1),y=rnd(a.y0,a.y1);let md=1e9;
     for(const o of bombs)md=Math.min(md,Math.hypot(o.x-x,o.y-y));for(const o of cos)md=Math.min(md,Math.hypot(o.x-x,o.y-y));
     if(Math.abs(y-Z[1])<R*.9||Math.abs(y-Z[2])<R*.9)md*=.6;
+    if(x>W-R*3.2&&y>H-safeB-R*3.4)md*=.2;
     if(md>R*2.8)return{x,y};if(md>bd){bd=md;best={x,y}}}
   return best;
 }
@@ -798,7 +865,7 @@ function banner(t,sub,col){S.banner={t,sub,col,l:1.9,L:1.9}}
 function reset(){
   for(const [id] of held)held.delete(id);
   bombs.length=0;cos.length=0;parts.length=0;rings.length=0;flashes.length=0;pops.length=0;
-  Object.assign(S,{score:0,lives:3,sorted:0,level:1,streak:0,maxStreak:0,mult:1,spawnT:.6,coT:rnd(14,19),cleanPause:0,fx:{slow:0,freeze:0,double:0},shake:0,hurt:0,banner:null,startBest:S.best});
+  Object.assign(S,{score:0,lives:maxLives(),sorted:0,level:1,streak:0,maxStreak:0,mult:1,spawnT:.6,coT:rnd(14,19),cleanPause:0,fx:{slow:0,freeze:0,double:0,shield:0},shake:0,hurt:0,banner:null,startBest:S.best});Inv.open(false);
 }
 function start(){A.init();if(run&&!run.done)endRun();reset();run=newRun();Missions.ensure();S.state='play';nav(null);show(null);hud();ui.coins();banner('¡A CLASIFICAR!','Rojas · Amarillas · Azules','#fff')}
 function show(id){for(const o of['pause'])$(o).classList.toggle('on',o===id)}
@@ -845,13 +912,14 @@ function activate(k,b){
     const pts=Math.round(n*12*S.mult*(S.fx.double>0?2:1));S.score+=pts;if(n)pop(W/2+R,mid-40,'BONUS +'+pts,'#39ff14',30)}
   if(k==='time')for(const o of bombs){o.t+=3;o.t0=Math.max(o.t0,o.t);o.warned=false}
   if(k==='clean'){for(let i=bombs.length-1;i>=0;i--){const o=bombs[i];if(o.sinking)continue;if(o.held!=null)held.delete(o.held);bombs.splice(i,1);sparkle(o.x,o.y,'#bfffff',10)}S.cleanPause=2.5;S.spawnT=2.5;A.sweep()}
-  sparkle(b.cx,b.y+b.h*.15,'#39ff14',24);
-  banner(f.n,f.d,'#39ff14');A.power();
+  sparkle(b.cx,b.y+b.h*.15,f.col,24);
+  A.power();
   if(S.score>S.best)S.best=S.score;
   const L=1+Math.floor(S.sorted/8);if(L>S.level){S.level=L}
   checkRecord();hud();
 }
 function loseLife(x,y,txt){
+  if(S.fx.shield>0){S.streak=0;S.mult=1;pop(x,y,'¡ESCUDO!','#ffd23f',22);rings.push({x,y,r:R*.6,max:R*2.6,l:.45,L:.45,c:'#ffd23f',w:6});hud();return}
   S.lives--;S.streak=0;S.mult=1;S.hurt=.55;if(!reduced)S.shake=Math.max(S.shake,18);
   pop(x,y,txt,'#ffdddd',20);A.bad();try{P.set.vib&&navigator.vibrate&&navigator.vibrate(140)}catch(e){}
   hud();if(S.lives<=0)die();
@@ -866,17 +934,18 @@ function showOver(){endRun();showResults()}
 
 /* ---------- HUD ---------- */
 const heart='<svg viewBox="0 0 24 24"><path fill="#ff2d55" stroke="#fff" stroke-width="2" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
-$('lives').innerHTML=heart+heart+heart;
+function maxLives(){return BASE_LIVES+P.extraLives}
+let heartsN=0;function hearts(){const n=Math.max(maxLives(),S.lives);if(n!==heartsN){heartsN=n;$('lives').innerHTML=heart.repeat(n);$('lives').classList.toggle('many',n>3)}}
 function hud(){
   $('score').textContent=fmt(S.score);$('best').textContent=fmt(Math.max(S.best,S.score));$('lvl').textContent=S.level;$('sorted').textContent=S.sorted;
   $('mult').textContent='x'+S.mult;$('mult').classList.toggle('hot',S.mult>1);
   $('combo').style.width=(S.mult>=5?100:(S.streak%5)/5*100)+'%';
-  [...$('lives').children].forEach((h,i)=>h.classList.toggle('off',i>=S.lives));
+  hearts();[...$('lives').children].forEach((h,i)=>h.classList.toggle('off',i>=S.lives));
 }
 let fxAcc=0;
 function fxHud(dt){fxAcc+=dt;if(fxAcc<.1)return;fxAcc=0;
-  const names={slow:'Lento',freeze:'Congelado',double:'Puntos x2'};let h='';
-  if(S.state==='play'||S.state==='pause')for(const k in S.fx)if(S.fx[k]>0)h+=`<div class="chip">${names[k]} ${Math.ceil(S.fx[k])}s<i style="width:${S.fx[k]/FX[k].dur*100}%"></i></div>`;
+  const names={slow:'Lento',freeze:'Congelado',double:'Puntos x2',shield:'Escudo'},durs={slow:FX.slow.dur,freeze:FX.freeze.dur,double:FX.double.dur,shield:SHIELD_SECONDS};let h='';
+  if(S.state==='play'||S.state==='pause')for(const k in S.fx)if(S.fx[k]>0)h+=`<div class="chip${k==='shield'?' gold':''}">${names[k]} ${Math.ceil(S.fx[k])}s<i style="width:${S.fx[k]/durs[k]*100}%"></i></div>`;
   $('fx').innerHTML=h;$('score').classList.toggle('dbl',S.fx.double>0);
 }
 function muteIco(){$('sndB').textContent='Sonido: '+(A.on?'sí':'no')}
@@ -954,11 +1023,14 @@ function drawCO(c){
   ctx.globalAlpha=blinkOff?.4:1;
   const sz=R*1.3;
   // aura
-  ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.5+.3*Math.sin(c.ph*6);ctx.strokeStyle='#39ff14';ctx.lineWidth=3;
+  const fcol=FX[c.kind].col;ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.5+.3*Math.sin(c.ph*6);ctx.strokeStyle=fcol;ctx.lineWidth=3;
   ctx.save();ctx.scale(1.35+.1*Math.sin(c.ph*6),1.35+.1*Math.sin(c.ph*6));triPath(ctx,sz);ctx.stroke();ctx.restore();
   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=blinkOff?.4:1;
   coShape(ctx,sz,c.kind,true);
-  ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(-sz*.7,sz*.95,sz*1.4,5);ctx.fillStyle='#39ff14';ctx.fillRect(-sz*.7,sz*.95,sz*1.4*clamp(c.life/c.L,0,1),5);
+  ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(-sz*.7,sz*.95,sz*1.4,5);ctx.fillStyle=fcol;ctx.fillRect(-sz*.7,sz*.95,sz*1.4*clamp(c.life/c.L,0,1),5);
+  ctx.rotate(-Math.sin(c.ph*2)*.12);{const lb=FX[c.kind].s;ctx.font='11px Bungee, Rubik, sans-serif';const tw=ctx.measureText(lb).width+12,ly=sz*.95+16;
+    ctx.fillStyle='rgba(5,6,12,.82)';ctx.beginPath();ctx.roundRect?ctx.roundRect(-tw/2,ly-9,tw,18,9):ctx.rect(-tw/2,ly-9,tw,18);ctx.fill();ctx.strokeStyle=fcol;ctx.lineWidth=1.5;ctx.stroke();
+    ctx.fillStyle=fcol;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(lb,0,ly+1)}
   ctx.restore();ctx.globalAlpha=1;
 }
 function drawBaskets(){
@@ -995,6 +1067,8 @@ function render(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   if(S.frozenVis>.01){ctx.globalAlpha=S.frozenVis;ctx.fillStyle='rgba(150,225,255,.13)';ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(200,245,255,.55)';ctx.lineWidth=12;ctx.strokeRect(0,0,W,H);ctx.globalAlpha=1}
   if(S.fx.slow>0&&S.fx.freeze<=0){ctx.strokeStyle='rgba(57,255,20,.35)';ctx.lineWidth=6;ctx.strokeRect(0,0,W,H)}
+  if(S.fx.shield>0){ctx.globalAlpha=S.fx.shield<3?.5+.5*Math.sin(S.t*14):1;ctx.strokeStyle='rgba(255,210,63,.6)';ctx.lineWidth=7;ctx.strokeRect(0,0,W,H);ctx.globalAlpha=1}
+  drawTip();
   if(S.hurt>0){ctx.fillStyle=`rgba(255,0,20,${S.hurt*.45})`;ctx.fillRect(0,0,W,H)}
   if(S.mult>1&&(S.state==='play'||S.state==='pause'))comboEdge(ctx,W,H,S.t,EQ('combo'),{2:1,3:2,5:3}[S.mult]||0);
   if(S.banner){const b=S.banner,t=b.L-b.l,a=Math.min(1,b.l*2.5,t*6),sc=t<.25?.6+t/.25*.4+Math.sin(t/.25*Math.PI)*.15:1;
@@ -1018,6 +1092,17 @@ cv.addEventListener('pointerdown',e=>{
   try{cv.setPointerCapture(e.pointerId)}catch(_){}
   A.pick();
 });
+let hoverCO=null;
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!held.size){const p=pos(e);hoverCO=null;if(S.state==='play')for(const c of cos)if(Math.hypot(c.x-p.x,c.y-p.y)<R*1.5)hoverCO=c;cv.style.cursor=hoverCO?'pointer':''}});
+cv.addEventListener('pointerleave',()=>{hoverCO=null});
+function drawTip(){if(S.state!=='play')return;let c=null;for(const o of cos)if(o.held!=null)c=o;if(!c&&hoverCO&&cos.includes(hoverCO))c=hoverCO;if(!c)return;
+  const f=FX[c.kind];ctx.save();ctx.font='14px Bungee, Rubik, sans-serif';const tw1=ctx.measureText(f.n).width;ctx.font='700 13px Rubik, sans-serif';
+  const words=f.d.split(' '),lines=[];let ln='';const maxW=Math.min(230,W-40);for(const w of words){const t=ln?ln+' '+w:w;if(ctx.measureText(t).width>maxW&&ln){lines.push(ln);ln=w}else ln=t}if(ln)lines.push(ln);
+  const bw=Math.max(tw1,...lines.map(l=>ctx.measureText(l).width))+24,bh=30+lines.length*17;
+  let bx=clamp(c.x-bw/2,8,W-bw-8),by=c.y-R*2.2-bh;if(by<hudH+4)by=c.y+R*2.4;
+  ctx.fillStyle='rgba(8,9,18,.94)';ctx.strokeStyle=f.col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,bw,bh,12):ctx.rect(bx,by,bw,bh);ctx.fill();ctx.stroke();
+  ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='14px Bungee, Rubik, sans-serif';ctx.fillStyle=f.col;ctx.fillText(f.n,bx+12,by+16);
+  ctx.font='700 13px Rubik, sans-serif';ctx.fillStyle='#e8e9f5';lines.forEach((l,i)=>ctx.fillText(l,bx+12,by+34+i*17));ctx.restore()}
 cv.addEventListener('pointermove',e=>{const o=held.get(e.pointerId);if(!o)return;e.preventDefault();const p=pos(e);
   o.x=clamp(p.x+o.ox,R*.6,W-R*.6);o.y=clamp(p.y+o.oy,R*.6,H-R*.6)});
 const up=e=>{const o=held.get(e.pointerId);if(!o)return;held.delete(e.pointerId);o.held=null;if(S.state==='play')release(o)};
@@ -1057,7 +1142,7 @@ new ResizeObserver(onResize).observe(wrap);
 
 /* ---------- legend icons ---------- */
 function drawLegend(){document.querySelectorAll('.legend canvas').forEach(c=>{const x=c.getContext('2d'),t=c.dataset.t;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,96,96);
-  x.translate(42,54);if(t==='CO'){x.translate(6,-4);coShape(x,34,'double',true)}else{x.lineCap='round';x.strokeStyle='#d9b07a';x.lineWidth=3.5;x.beginPath();
+  x.translate(42,54);if(t.startsWith('CO')){x.translate(6,-4);coShape(x,34,t.split(':')[1]||'double',true)}else{x.lineCap='round';x.strokeStyle='#d9b07a';x.lineWidth=3.5;x.beginPath();
   x.moveTo(.86*26,-.86*26);for(const p of FUSE.slice(0,12))x.lineTo(p[0]*26,p[1]*26);x.stroke();bombBody(x,t,26);
   const tp=FUSE[11],g=x.createRadialGradient(tp[0]*26,tp[1]*26,0,tp[0]*26,tp[1]*26,12);g.addColorStop(0,'#fff8c0');g.addColorStop(.4,'rgba(255,170,40,.8)');g.addColorStop(1,'rgba(255,80,0,0)');x.fillStyle=g;x.fillRect(tp[0]*26-12,tp[1]*26-12,24,24)}})}
 
@@ -1226,8 +1311,29 @@ function drawItemArt(c,it,t){
     x.textAlign='center';x.font=`${Math.round(h*.13)}px Bungee, Rubik, sans-serif`;x.fillStyle='#ffe680';x.strokeStyle='rgba(0,0,0,.6)';x.lineWidth=5;x.strokeText('LEGENDARIO',w/2,h*.88);x.fillText('LEGENDARIO',w/2,h*.88)}
 }
 
+/* ---------- exclusive wildcards: inventory used whenever the player wants ---------- */
+const Inv={shown:false,isOpen:false,
+  total(){return EXCLK.reduce((a,k)=>a+P.inv[k],0)},
+  sync(){const on=S.state==='play'||S.state==='pause';if(on!==this.shown){this.shown=on;if(on)this.badge();$('inv').classList.toggle('on',on);if(!on)this.open(false)}},
+  badge(){const n=this.total(),b=$('invN');b.textContent=n;b.classList.toggle('z',!n)},
+  render(){this.badge();const any=this.total()>0;
+    $('invP').innerHTML=EXCLK.map(k=>{const e=EXCL[k],n=P.inv[k],dis=!n||S.state!=='play'||(k==='heart'&&S.lives>=maxLives());
+      return `<button data-use="${k}"${dis?' disabled':''} title="${esc(e.d)}">${e.svg}<span>${esc(e.n)}</span><b>x${n}</b></button>`}).join('')+(any?'':'<div class="none">No tienes comodines exclusivos. Cómpralos en la Tienda → Exclusivos.</div>')},
+  open(v){this.isOpen=v==null?!this.isOpen:v;$('inv').classList.toggle('open',this.isOpen);$('invB').setAttribute('aria-expanded',this.isOpen);if(this.isOpen)this.render()},
+  use(k){if(S.state!=='play'||!EXCL[k]||P.inv[k]<=0)return;
+    if(k==='heart'&&S.lives>=maxLives()){toast('Ya tienes todas tus vidas');return}
+    P.inv[k]--;Save.write();A.power();
+    if(k==='shield'){S.fx.shield=SHIELD_SECONDS;pop(W/2+R,mid,'¡ESCUDO ACTIVADO!','#ffd23f',26)}
+    else if(k==='magnet'){let n=0;for(const o of bombs.slice()){if(o.sinking)continue;if(o.held!=null){held.delete(o.held);o.held=null}
+        let b=baskets.find(q=>q.key===o.type);if(!b){b=baskets[0];for(const q of baskets)if(Math.abs(q.cy-o.y)<Math.abs(b.cy-o.y))b=q}success(o,b);n++}
+      pop(W/2+R,mid,n?'¡IMÁN! '+n+' BOMBAS':'¡IMÁN!','#ffd23f',26)}
+    else if(k==='heart'){S.lives=Math.min(maxLives(),S.lives+1);pop(W/2+R,mid,'+1 VIDA','#ff5c7a',28);hud()}
+    this.open(false);this.badge()}};
+$('invB').addEventListener('click',e=>{e.stopPropagation();A.pick();Inv.open()});
+$('invP').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(b&&!b.disabled)Inv.use(b.dataset.use)});
+
 /* ---------- shop ---------- */
-const Shop={tab:'bask',pending:null,pendT:0,anim:[],raf:0,
+const Shop={tab:'excl',pending:null,pendT:0,anim:[],raf:0,
   state(it){const own=P.owned.includes(it.id);
     if(it.slot==='pack')return own?{c:'done',t:'Comprado ✓'}:this.priceState(it);
     if(own)return P.eq[it.slot]===it.id?{c:'done',t:'Equipado ✓'}:{c:'eqp',t:'Equipar'};
@@ -1237,8 +1343,9 @@ const Shop={tab:'bask',pending:null,pendT:0,anim:[],raf:0,
     return this.priceState(it)},
   priceState(it){if(this.pending===it.id)return{c:'conf',t:'¿Comprar por '+fmt(it.p)+'?'};return P.coins>=it.p?{c:'',t:COIN+' '+fmt(it.p),html:1}:{c:'poor',t:COIN+' '+fmt(it.p),html:1}},
   render(){
-    const tabs=['bask','bomb','boom','combo','bg','pack'];
+    const tabs=['excl','lives','bask','bomb','boom','combo','bg','pack'];
     $('shopTabs').innerHTML=tabs.map(t=>`<button class="tab${t===this.tab?' on':''}" data-tab="${t}">${SLOTN[t]}</button>`).join('');
+    if(this.tab==='excl'||this.tab==='lives'){this.anim=[];cancelAnimationFrame(this.raf);$('shopGrid').innerHTML=this.premHtml();return}
     const list=ITEMS.filter(i=>i.slot===this.tab||(this.tab==='pack'&&i.pack));
     $('shopGrid').innerHTML=list.map((it,i)=>{const s=this.state(it);
       return `<div class="item${P.eq[it.slot]===it.id?' eq':''}${it.slot==='pack'?' leg':''}" style="animation-delay:${i*.04}s"><canvas data-art="${it.id}"></canvas><b>${esc(it.n)}</b><p>${esc(it.d)}</p><button class="buy ${s.c}" data-buy="${it.id}"${s.dis?' disabled':''}>${s.html?s.t:esc(s.t)}</button></div>`}).join('');
@@ -1248,7 +1355,22 @@ const Shop={tab:'bask',pending:null,pendT:0,anim:[],raf:0,
   },
   loop(){cancelAnimationFrame(this.raf);if(!this.anim.length||cur!=='shop')return;const t0=performance.now();
     const f=now=>{if(cur!=='shop')return;const t=(now-t0)/1000;for(const [c,it] of this.anim)drawItemArt(c,it,t);this.raf=requestAnimationFrame(f)};this.raf=requestAnimationFrame(f)},
-  tap(id,btn){const it=ITEM[id];if(!it)return;const own=P.owned.includes(id);
+  premBtn(key,price){if(this.pending===key)return`<button class="buy conf" data-buy="${key}">¿Comprar por ${fmt(price)}?</button>`;
+    if(P.coins<price)return`<button class="buy poor" data-buy="${key}" disabled><span style="display:flex;align-items:center;gap:6px">${COIN} ${fmt(price)}</span><small>Te faltan ${fmt(price-P.coins)}</small></button>`;
+    return`<button class="buy" data-buy="${key}">${COIN} ${fmt(price)}</button>`},
+  premHtml(){
+    if(this.tab==='excl')return '<p class="shopnote">Comodines súper exclusivos: más potentes que los normales. Se guardan en tu inventario y los usas cuando quieras con el botón ★ durante la partida.</p>'+
+      EXCLK.map((k,i)=>{const e=EXCL[k];return`<div class="item prem" style="animation-delay:${i*.05}s"><div class="pi">${e.svg}</div><div class="pt"><span class="premtag">EXCLUSIVO</span><b>${esc(e.n)}</b><p>${esc(e.d)}</p><span class="own">En tu inventario: ${P.inv[k]}</span>${this.premBtn('x:'+k,EXCL_PRICE[k])}</div></div>`}).join('');
+    const n=P.extraLives,full=n>=EXTRA_LIVES_MAX;
+    return`<p class="shopnote">Cada vida extra es permanente: sube en 1 las vidas con las que empiezas todas tus partidas. El precio sube con cada compra.</p><div class="item prem"><div class="pi">${LIFE_SVG}</div><div class="pt"><span class="premtag">PERMANENTE</span><b>Vida extra</b><p>Empiezas cada partida con ${BASE_LIVES+n} vidas${full?'':' (con esta, '+(BASE_LIVES+n+1)+')'}.</p><span class="own">Vidas extra compradas: ${n} / ${EXTRA_LIVES_MAX}</span>${full?'<button class="buy done" disabled>Máximo alcanzado ✓</button>':this.premBtn('life',EXTRA_LIFE_PRICES[n])}</div></div>`},
+  premTap(key,btn){const price=key==='life'?EXTRA_LIFE_PRICES[P.extraLives]:EXCL_PRICE[key.slice(2)];
+    if(price==null)return;if(P.coins<price){toast('Te faltan '+fmt(price-P.coins)+' monedas');A.bad2();return}
+    if(this.pending!==key){this.pending=key;clearTimeout(this.pendT);this.pendT=setTimeout(()=>{this.pending=null;if(cur==='shop')this.render()},3500);this.render();return}
+    this.pending=null;clearTimeout(this.pendT);
+    if(key==='life'){if(P.extraLives>=EXTRA_LIVES_MAX||!Eco.spend(price))return;P.extraLives++;Save.write();A.buy&&A.buy();coinBurst(btn);toast('¡Vida extra! Ahora empiezas con '+maxLives()+' vidas');hearts()}
+    else{const k=key.slice(2);if(!Eco.spend(price))return;P.inv[k]++;Save.write();A.buy&&A.buy();coinBurst(btn);toast(EXCL[k].n+' añadido al inventario ('+P.inv[k]+')');Inv.badge()}
+    this.render()},
+  tap(id,btn){if(id==='life'||id.startsWith('x:'))return this.premTap(id,btn);const it=ITEM[id];if(!it)return;const own=P.owned.includes(id);
     if(own){if(it.slot!=='pack'&&P.eq[it.slot]!==id){P.eq[it.slot]=id;Save.write();applyCosmetics();A.pick();toast(it.n+' equipado');this.render()}return}
     if(it.lv&&P.lv<it.lv){toast('Se desbloquea al llegar al nivel '+it.lv);return}
     if(it.wheel){toast('Este aspecto solo sale en la ruleta diaria');return}
@@ -1442,14 +1564,14 @@ let last=performance.now();
 let errN=0;
 function loop(now){requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   if(!ready){layout();if(!ready)return}
-  try{if(S.state==='menu'||S.state==='over'){updFlies(dt);return}update(dt);render()}catch(e){if(errN++<3){const d=$('err');d.style.display='block';d.textContent='Error: '+e.message}}}
+  try{Inv.sync();if(S.state==='menu'||S.state==='over'){updFlies(dt);return}update(dt);render()}catch(e){if(errN++<3){const d=$('err');d.style.display='block';d.textContent='Error: '+e.message}}}
 function boot(){A.on=P.set.sound;muteIco();layout();drawLegend();hud();applyCosmetics();nav('home');requestAnimationFrame(t=>{last=t;loop(t)})}
 let booted=false;const go=()=>{if(booted)return;booted=true;boot()};
 (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('20px Bungee'),document.fonts.load('700 16px Rubik')]):Promise.resolve()).then(go,go);
 setTimeout(go,1500);
 if(document.fonts)document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{if(booted){lastKey='';layout();drawLegend()}});
 if(document.fonts)document.fonts.ready.then(()=>{if(booted){lastKey='';layout();drawLegend()}});
-window.__bombas={S,bombs,cos,baskets,release,held,P,Save,Missions,Wheel,Shop,Prog,ITEM,nav,start,get run(){return run}};
+window.__bombas={S,bombs,cos,baskets,release,held,P,Save,Missions,Wheel,Shop,Prog,ITEM,nav,start,Inv,spawnInterval,maxLives,SPAWN_INTERVAL_MIN,get run(){return run}};
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
