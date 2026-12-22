@@ -502,11 +502,13 @@ const EXTRA_LIVES_MAX=EXTRA_LIFE_PRICES.length; // máximo de vidas extra (añad
 /* Comodines exclusivos (se guardan en el inventario y se usan cuando quieras) */
 const EXCL_PRICE={shield:10000,magnet:12000,heart:15000};
 const SHIELD_SECONDS=15;
+const MAGNET_SECONDS=10;       // durante este tiempo todas las bombas se van solas a su cesta
+const MAGNET_DELAY=0.25;       // segundos que se ve cada bomba nueva antes de que el imán se la lleve
 /* ============================================================== */
 const EXCL={
   shield:{n:'Escudo',d:'Durante '+SHIELD_SECONDS+' s ninguna bomba te quita vidas.',sh:'Sin perder vidas '+SHIELD_SECONDS+' s',
     svg:'<svg viewBox="0 0 24 24"><path fill="#ffd23f" stroke="#fff6c8" stroke-width="1.4" stroke-linejoin="round" d="M12 2l8 3v6.2c0 5-3.4 9-8 10.8C7.4 20.2 4 16.2 4 11.2V5z"/><path fill="none" stroke="#7a4a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12l2.4 2.4L15.8 9.5"/></svg>'},
-  magnet:{n:'Imán',d:'Mete al instante todas las bombas de la pantalla en su cesta, con sus puntos y monedas.',sh:'Clasifica todo',
+  magnet:{n:'Imán',d:'Durante '+MAGNET_SECONDS+' s todas las bombas, las que hay y las que salen, se van solas a su cesta, con sus puntos y monedas.',sh:'Clasifica todo '+MAGNET_SECONDS+' s',
     svg:'<svg viewBox="0 0 24 24"><path fill="none" stroke="#ff3b4a" stroke-width="4.2" d="M6 3v8a6 6 0 0 0 12 0V3"/><path stroke="#f2f4ff" stroke-width="4.2" d="M6 3v3.4M18 3v3.4"/><path fill="none" stroke="#ffd23f" stroke-width="1.4" stroke-linecap="round" d="M2 15l2-1M22 15l-2-1M12 21.5v1.5"/></svg>'},
   heart:{n:'Corazón',d:'Recupera 1 vida en la partida (sin pasar de tu máximo).',sh:'+1 vida',
     svg:'<svg viewBox="0 0 24 24"><path fill="#ff2d55" stroke="#ffd23f" stroke-width="1.6" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.2 1.7-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/><path fill="#fff" d="M11 9h2v2h2v2h-2v2h-2v-2H9v-2h2z"/></svg>'}};
@@ -888,7 +890,7 @@ function banner(t,sub,col){S.banner={t,sub,col,l:1.9,L:1.9}}
 function reset(){
   for(const [id] of held)held.delete(id);
   bombs.length=0;cos.length=0;parts.length=0;rings.length=0;flashes.length=0;pops.length=0;
-  Object.assign(S,{score:0,lives:maxLives(),sorted:0,level:1,streak:0,maxStreak:0,mult:1,spawnT:.6,coT:rnd(14,19),cleanPause:0,fx:{slow:0,freeze:0,double:0,shield:0},shake:0,hurt:0,banner:null,startBest:S.best});
+  Object.assign(S,{score:0,lives:maxLives(),sorted:0,level:1,streak:0,maxStreak:0,mult:1,spawnT:.6,coT:rnd(14,19),cleanPause:0,fx:{slow:0,freeze:0,double:0,shield:0,magnet:0},shake:0,hurt:0,banner:null,startBest:S.best});
 }
 function start(){A.init();if(run&&!run.done)endRun();reset();run=newRun();Missions.ensure();S.state='play';nav(null);show(null);hud();ui.coins();banner('¡A CLASIFICAR!','Rojas · Amarillas · Azules','#fff')}
 function show(id){for(const o of['pause'])$(o).classList.toggle('on',o===id)}
@@ -903,6 +905,8 @@ function spawnBomb(){
   const t0=type==='N'?Math.max(BLACK_FUSE_MIN,p.fuse*BLACK_FUSE_RATIO):p.fuse*rnd(.92,1.08);
   bombs.push({type,x:pos.x,y:pos.y,t:t0,t0,ph:rnd(0,TAU),sp:0,held:null,sinking:false,em:0,warned:false});
 }
+function magnetPull(all){for(const o of bombs.slice()){if(o.sinking||(!all&&o.sp<MAGNET_DELAY))continue;if(o.held!=null){held.delete(o.held);o.held=null}
+  let b=baskets.find(q=>q.key===o.type);if(!b){b=baskets[0];for(const q of baskets)if(Math.abs(q.cy-o.y)<Math.abs(b.cy-o.y))b=q}success(o,b);if(S.state!=='play')return}}
 function spawnCO(){const pos=findSpot();if(!pos)return;cos.push({co:true,kind:FXK[Math.random()*FXK.length|0],x:pos.x,y:pos.y,life:7,L:7,ph:0,sp:0,held:null});A.appear()}
 
 function inBasket(o){let best=null,bd=1e9;for(const b of baskets){if(o.x>b.x-R*.35&&o.x<b.x+b.w+R*.6&&o.y>b.y-R*.9&&o.y<b.y+b.h+R*.2){const d=Math.abs(o.y-(b.y+b.h*.4));if(d<bd){bd=d;best=b}}}return best}
@@ -968,7 +972,7 @@ function hud(){
 let fxAcc=0;
 function fxHud(dt){fxAcc+=dt;if(fxAcc<.1)return;fxAcc=0;
   const names={slow:'Lento',freeze:'Congelado',double:'Puntos x2',shield:'Escudo'},durs={slow:FX.slow.dur,freeze:FX.freeze.dur,double:FX.double.dur,shield:SHIELD_SECONDS};let h='';
-  if(S.state==='play'||S.state==='pause')for(const k in S.fx)if(S.fx[k]>0&&k!=='shield')h+=`<div class="chip${k==='shield'?' gold':''}">${names[k]} ${Math.ceil(S.fx[k])}s<i style="width:${S.fx[k]/durs[k]*100}%"></i></div>`;
+  if(S.state==='play'||S.state==='pause')for(const k in S.fx)if(S.fx[k]>0&&k!=='shield'&&k!=='magnet')h+=`<div class="chip${k==='shield'?' gold':''}">${names[k]} ${Math.ceil(S.fx[k])}s<i style="width:${S.fx[k]/durs[k]*100}%"></i></div>`;
   $('fx').innerHTML=h;$('score').classList.toggle('dbl',S.fx.double>0);
 }
 function muteIco(){$('sndB').textContent='Sonido: '+(A.on?'sí':'no')}
@@ -998,6 +1002,7 @@ function update(dt){
   }
   S.coT-=dt;if(S.coT<=0){if(!cos.length)spawnCO();S.coT=rnd(13,21)}
 
+  if(fx.magnet>0){magnetPull(false);if(S.state!=='play')return}
   for(let i=bombs.length-1;i>=0;i--){const b=bombs[i];b.sp+=dt;
     if(b.sinking){b.sk+=dt;const k=Math.min(1,dt*14);b.x+=(b.bk.cx-b.x)*k;b.y+=(b.bk.cy-b.y)*k;if(b.sk>.28)bombs.splice(i,1);continue}
     b.t-=dt*rate;const frac=Math.max(0,b.t/b.t0);
@@ -1338,16 +1343,15 @@ function drawItemArt(c,it,t){
 const Inv={shown:false,built:false,
   build(){if(this.built)return;this.built=true;$('inv').innerHTML=EXCLK.map(k=>`<button data-use="${k}" aria-label="${esc(EXCL[k].n)}: ${esc(EXCL[k].d)}" title="${esc(EXCL[k].n)}: ${esc(EXCL[k].d)}">${EXCL[k].svg}<b>0</b></button>`).join('')},
   sync(){const on=S.state==='play'||S.state==='pause';if(on!==this.shown){this.shown=on;$('inv').classList.toggle('on',on)}if(on)this.render()},
-  render(){this.build();for(const k of EXCLK){const el=$('inv').querySelector(`[data-use="${k}"]`),n=P.inv[k],act=k==='shield'&&S.fx.shield>0;
-    const dis=!n||S.state!=='play'||(k==='heart'&&S.lives>=maxLives());if(el.disabled!==dis)el.disabled=dis;
+  render(){this.build();for(const k of EXCLK){const el=$('inv').querySelector(`[data-use="${k}"]`),n=P.inv[k],dur=k==='shield'?SHIELD_SECONDS:k==='magnet'?MAGNET_SECONDS:0,act=dur>0&&S.fx[k]>0;
+    const dis=!n||S.state!=='play'||(k==='heart'&&S.lives>=maxLives())||(k==='magnet'&&act);if(el.disabled!==dis)el.disabled=dis;
     const t=String(n);if(el.lastChild.textContent!==t)el.lastChild.textContent=t;
-    el.classList.toggle('act',act);if(act)el.style.setProperty('--p',(S.fx.shield/SHIELD_SECONDS).toFixed(3))}},
+    el.classList.toggle('act',act);if(act)el.style.setProperty('--p',(S.fx[k]/dur).toFixed(3))}},
   use(k){if(S.state!=='play'||!EXCL[k]||P.inv[k]<=0)return;
     if(k==='heart'&&S.lives>=maxLives())return;
     P.inv[k]--;Save.write();A.power();
     if(k==='shield'){S.fx.shield=SHIELD_SECONDS}
-    else if(k==='magnet'){for(const o of bombs.slice()){if(o.sinking)continue;if(o.held!=null){held.delete(o.held);o.held=null}
-        let b=baskets.find(q=>q.key===o.type);if(!b){b=baskets[0];for(const q of baskets)if(Math.abs(q.cy-o.y)<Math.abs(b.cy-o.y))b=q}success(o,b)}}
+    else if(k==='magnet'){S.fx.magnet=MAGNET_SECONDS;magnetPull(true)}
     else if(k==='heart'){S.lives=Math.min(maxLives(),S.lives+1);hud()}
     this.render()}};
 $('inv').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(b&&!b.disabled)Inv.use(b.dataset.use)});
