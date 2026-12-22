@@ -473,7 +473,7 @@ const SLOTN={excl:'★ Exclusivos',lives:'♥ Vidas',bask:'Cestas',bomb:'Bombas'
 
 /* ================= AJUSTES FÁCILES DE CAMBIAR ================= */
 /* Ritmo de salida de las bombas: segundos entre una bomba y la siguiente */
-const SPAWN_INTERVAL_START=2.0;   // fase 1
+const SPAWN_INTERVAL_START=1.80;  // fase 1: 1,80 s entre apariciones
 const SPAWN_INTERVAL_FACTOR=0.975; // cada fase multiplica el intervalo por esto (0.975 = 2,5 % más rápido por fase)
 const SPAWN_INTERVAL_MIN=0.40;    // límite: nunca salen más rápido que esto
 /* Ayuda en las primeras fases: es máxima en la fase 1 y se va apagando poco a poco
@@ -482,12 +482,19 @@ const RAMP_END_PHASE=9;        // fase en la que se vuelve al ritmo normal
 const PHASE_LEN_BASE=8;        // bombas clasificadas por fase (ritmo normal)
 const PHASE_LEN_EXTRA=4;       // bombas de más que dura la fase 1 (12 en vez de 8)
 const FUSE_EXTRA=0.8;          // segundos de mecha de más en la fase 1
-const SPAWN_EXTRA=0.20;        // en la fase 1 las bombas salen un 20 % antes (intervalo x0.80)
+const SPAWN_EXTRA=0;           // adelanto extra de las apariciones al principio (0 = ninguno; 0.20 = un 20 % antes)
 const MAX_BOMBS_EXTRA=1;       // bombas de más permitidas a la vez en pantalla al principio
 /* Bombas que salen juntas en cada aparición (en grupo), de media */
-const GROUP_START=2.5;         // fase 1: 2,5 de media (la mitad de las veces 2, la otra mitad 3)
-const GROUP_STEP=0.03;         // cuánto sube la media en cada fase
-const GROUP_MAX=3.5;           // tope de la media (se alcanza en la fase 34)
+const GROUP_START=2;           // fase 1: siempre 2 bombas juntas
+const GROUP_STEP=0.05;         // cuánto sube la media en cada fase (fase 11: 2,5 de media)
+const GROUP_MAX=3.5;           // tope de la media (se alcanza en la fase 31)
+/* Bombas negras */
+const BLACK_FROM_PHASE=2;      // fase en la que empiezan a salir (antes: 3)
+const BLACK_START=0.10;        // probabilidad en esa fase (antes: 0.07)
+const BLACK_STEP=0.025;        // cuánto sube por fase
+const BLACK_MAX=0.35;          // tope de probabilidad (antes: 0.30)
+const BLACK_FUSE_RATIO=0.65;   // su mecha dura esta parte de la de una bomba normal (antes: 0.5)
+const BLACK_FUSE_MIN=1.7;      // mecha mínima en segundos (antes: 1.35)
 /* Vidas */
 const BASE_LIVES=3;                          // vidas con las que se empieza sin compras
 const EXTRA_LIFE_PRICES=[6000,8000,10000];   // precio de la 1.ª, 2.ª y 3.ª vida extra permanente
@@ -589,7 +596,7 @@ function groupCount(L){const e=groupAvg(L);let n=Math.floor(e);const f=e-n;if(f>
 function phaseFor(n){let L=1,need=phaseLen(1);while(n>=need){n-=need;L++;need=phaseLen(L)}return L}
 // intervalo entre apariciones: nunca más lento que en una fase anterior (así solo puede acelerar)
 const spawnIv=L=>{let m=Infinity;for(let l=1;l<=L;l++)m=Math.min(m,spawnInterval(l)*(1-SPAWN_EXTRA*rampW(l)));return m};
-const params=L=>{const k=L-1,w=rampW(L);return{fuse:Math.max(2.1,5.2-k*.26)+FUSE_EXTRA*w,iv:spawnIv(L),max:Math.min(16,2+L+Math.round(MAX_BOMBS_EXTRA*w)),black:L<3?0:Math.min(.3,.07+(L-3)*.025),dbl:L<5?0:Math.min(.45,(L-4)*.06)}};
+const params=L=>{const k=L-1,w=rampW(L);return{fuse:Math.max(2.1,5.2-k*.26)+FUSE_EXTRA*w,iv:spawnIv(L),max:Math.min(16,2+L+Math.round(MAX_BOMBS_EXTRA*w)),black:L<BLACK_FROM_PHASE?0:Math.min(BLACK_MAX,BLACK_START+(L-BLACK_FROM_PHASE)*BLACK_STEP),dbl:L<5?0:Math.min(.45,(L-4)*.06)}};
 
 /* ---------- fuse geometry (units of R) ---------- */
 const FUSE=[];{const p=[[.86,-.86],[1.12,-1.22],[.68,-1.42],[1.06,-1.68]];for(let i=0;i<=20;i++){const t=i/20,u=1-t;
@@ -893,7 +900,7 @@ function toMenu(){const r=endRun();if(r&&r.ups.length)pendingUps.push(...r.ups);
 function spawnBomb(){
   const p=params(S.level),pos=findSpot();if(!pos)return;
   const type=Math.random()<p.black?'N':['R','Y','B'][Math.random()*3|0];
-  const t0=type==='N'?Math.max(1.35,p.fuse*.5):p.fuse*rnd(.92,1.08);
+  const t0=type==='N'?Math.max(BLACK_FUSE_MIN,p.fuse*BLACK_FUSE_RATIO):p.fuse*rnd(.92,1.08);
   bombs.push({type,x:pos.x,y:pos.y,t:t0,t0,ph:rnd(0,TAU),sp:0,held:null,sinking:false,em:0,warned:false});
 }
 function spawnCO(){const pos=findSpot();if(!pos)return;cos.push({co:true,kind:FXK[Math.random()*FXK.length|0],x:pos.x,y:pos.y,life:7,L:7,ph:0,sp:0,held:null});A.appear()}
