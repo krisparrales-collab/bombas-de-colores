@@ -480,6 +480,7 @@ const SLOTN={excl:'★ Exclusivos',lives:'♥ Vidas',bask:'Cestas',bomb:'Bombas'
 /* ================= AJUSTES FÁCILES DE CAMBIAR ================= */
 /* Skins de bomba que todo el mundo tiene sin comprarlas (la Clásica siempre está) */
 const FREE_SKINS=['bomb_furiosa'];
+const DEFAULT_BOMB_SKIN='bomb_furiosa'; // skin de bomba con la que se empieza (la Clásica se puede elegir en Skins)
 /* Ritmo de salida de las bombas: segundos entre una bomba y la siguiente */
 const SPAWN_INTERVAL_START=1.80;  // fase 1: 1,80 s entre apariciones
 const SPAWN_INTERVAL_FACTOR=0.975; // cada fase multiplica el intervalo por esto (0.975 = 2,5 % más rápido por fase)
@@ -525,7 +526,7 @@ const LIFE_SVG='<svg viewBox="0 0 24 24"><path fill="#ff2d55" stroke="#ffd23f" s
 
 /* ---------- save: everything the player earns, kept on this device ---------- */
 const SKEY='bombas.save.v1';
-function defSave(){const eq={};for(const s of SLOTS)eq[s]=s+'_classic';
+function defSave(){const eq={};for(const s of SLOTS)eq[s]=s+'_classic';eq.bomb=DEFAULT_BOMB_SKIN;
   return{v:1,coins:0,xp:0,lv:1,best:0,owned:[...SLOTS.map(s=>s+'_classic'),...FREE_SKINS],eq,mis:null,lastSpin:0,inv:{shield:0,magnet:0,heart:0},extraLives:0,set:{sound:true,vib:true,intro:true,lowfx:false},stats:{games:0,sorted:0,earned:0,time:0}}}
 const Save={d:null,t:0,ok:true,
   load(){
@@ -541,7 +542,9 @@ const Save={d:null,t:0,ok:true,
     const inv={};for(const k of EXCLK)inv[k]=int(d.inv&&d.inv[k],0);o.inv=inv;
     o.extraLives=Math.min(EXTRA_LIVES_MAX,int(o.extraLives,0));
     o.eq=Object.assign(defSave().eq,d.eq&&typeof d.eq==='object'?d.eq:{});
-    for(const s of SLOTS)if(!ITEM[o.eq[s]]||ITEM[o.eq[s]].slot!==s||!o.owned.includes(o.eq[s]))o.eq[s]=s+'_classic';
+    for(const s of SLOTS)if(!ITEM[o.eq[s]]||ITEM[o.eq[s]].slot!==s||!o.owned.includes(o.eq[s]))o.eq[s]=defSave().eq[s];
+    if(!d.furDef&&o.eq.bomb==='bomb_classic')o.eq.bomb=DEFAULT_BOMB_SKIN; // una sola vez: quien tenía la Clásica por defecto pasa a la Furiosa
+    o.furDef=1;
     this.d=o;this.write();return o},
   write(){clearTimeout(this.t);this.t=0;try{localStorage.setItem(SKEY,JSON.stringify(this.d));this.ok=true}catch(e){this.ok=false}},
   soon(){if(!this.t)this.t=setTimeout(()=>this.write(),400)}
