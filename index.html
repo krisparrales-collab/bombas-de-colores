@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Bombas de colores · Juego arcade gratis online para móvil</title>
-<meta name="description" content="Juega gratis a Bombas de colores en el navegador: arrastra cada bomba a su cesta roja, amarilla o azul antes de que explote. Combos, monedas, misiones diarias, ruleta y tienda. Sin descargas ni registro.">
+<meta name="description" content="Juega gratis a Bombas de colores en el navegador: arrastra cada bomba a su cesta roja o azul antes de que explote. Combos, monedas, misiones diarias, ruleta y tienda. Sin descargas ni registro.">
 <meta name="keywords" content="bombas de colores, juego de bombas, juego arcade, juego gratis online, juego para móvil, juego html5, clasificar bombas">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://krisparrales-collab.github.io/bombas-de-colores/">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Bombas de colores","url":"https://krisparrales-collab.github.io/bombas-de-colores/","image":"https://krisparrales-collab.github.io/bombas-de-colores/icons/icon-512.png","description":"Juego arcade gratis para móvil y ordenador: arrastra cada bomba a la cesta de su color antes de que explote.","inLanguage":"es","genre":["Arcade","Casual"],"gamePlatform":["Navegador web","Móvil","Ordenador"],"applicationCategory":"Game","operatingSystem":"Cualquiera","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
-<meta name="claude:search" content="Arcade game for phones: drag pulsing cartoon bombs into the red, yellow or blue basket before their fuse burns out, while short-fused black bombs go in any basket. Earn coins and combos, level up, complete daily missions, spin a daily prize wheel and unlock basket, bomb, explosion, combo and background designs in a shop. Bright three-color arcade style with a main menu hub, like a casual mobile sorting game.">
+<meta name="claude:search" content="Arcade game for phones: drag pulsing cartoon bombs into the red or blue basket before their fuse burns out, while short-fused black bombs go in any basket. Earn coins and combos, level up, complete daily missions, spin a daily prize wheel and unlock basket, bomb, explosion, combo and background designs in a shop. Bright three-color arcade style with a main menu hub, like a casual mobile sorting game.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#d3182a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -134,7 +134,7 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
 .logo{text-align:center;margin:10px 0 0;font:clamp(30px,10vw,44px)/.95 Bungee,Rubik,sans-serif;letter-spacing:.5px}
 .logo .l1{display:block;color:#fff;text-shadow:0 4px 0 #2a0a10,0 0 24px rgba(255,80,40,.45)}
 .logo .l2{display:block;font-size:.66em;margin-top:4px;text-shadow:0 3px 0 rgba(0,0,0,.55)}
-.logo .cr{color:#ff4632}.logo .cy{color:#ffc400}.logo .cb2{color:#3d8dff}
+.logo .cr{color:#ff4632}.logo .cb2{color:#3d8dff}
 #hero{flex:1;min-height:100px;width:100%;display:block}
 .recl{display:flex;justify-content:center;align-items:center;gap:8px;font-weight:800;color:#ffe680;margin:2px 0 10px;font-size:15px}
 .recl svg{width:20px;height:20px}
@@ -150,7 +150,7 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
 .tile:active{transform:translateY(3px)}
 .tile svg{width:34px;height:34px}
 .tile small{font:800 11px/1.1 Rubik,sans-serif;opacity:.95;min-height:12px}
-.tile.shop{background:linear-gradient(#ffdc55,#f29a00);color:#3b2200;box-shadow:0 5px 0 #8a5600}
+.tile.shop{background:linear-gradient(#b67bff,#6c2bd9);color:#fff;box-shadow:0 5px 0 #3d1585}
 .tile.mis{background:linear-gradient(#ff7b52,#d3182a);box-shadow:0 5px 0 #6c0712}
 .tile.whl{background:linear-gradient(#4d9bff,#1647c8);box-shadow:0 5px 0 #08205e}
 .tile.whl.ready svg{animation:spin 3s linear infinite}
@@ -248,7 +248,7 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
 /* results */
 #res .body{text-align:center}
 .rtag{display:inline-block;font:15px/1 Bungee,Rubik,sans-serif;color:#2a1600;background:#ffd60a;padding:8px 12px;border-radius:10px;margin:4px 0 0;animation:wob .6s ease-in-out infinite alternate}
-.cnts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 8px}
+.cnts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 8px}
 .cnt{background:rgba(255,255,255,.07);border-radius:14px;padding:8px 2px}
 .cnt canvas{width:36px;height:36px;display:block;margin:0 auto 2px}
 .cnt b{display:block;font:20px/1 Bungee,Rubik,sans-serif}
@@ -281,7 +281,7 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
 </style>
 </head>
 <body>
-<noscript><h1>Bombas de colores</h1><p>Juego arcade gratis: arrastra cada bomba a su cesta roja, amarilla o azul antes de que explote. Activa JavaScript para jugar.</p></noscript>
+<noscript><h1>Bombas de colores</h1><p>Juego arcade gratis: arrastra cada bomba a su cesta roja o azul antes de que explote. Activa JavaScript para jugar.</p></noscript>
 <div id="wrap">
   <div id="intro" aria-label="Introducción: toca para saltar"><canvas id="ic"></canvas></div>
   <canvas id="c" aria-label="Zona de juego"></canvas>
@@ -323,7 +323,7 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
       <span class="cp" aria-label="Monedas"><i class="coin"></i><b data-coins>0</b></span>
       <button class="ib2" id="hSet" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
-    <h1 class="logo"><span class="l1">BOMBAS</span><span class="l2"><span class="cr">DE </span><span class="cy">COLO</span><span class="cb2">RES</span></span></h1>
+    <h1 class="logo"><span class="l1">BOMBAS</span><span class="l2"><span class="cr">DE CO</span><span class="cb2">LORES</span></span></h1>
     <canvas id="hero" aria-hidden="true"></canvas>
     <div class="recl"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Récord <b id="hBest">0</b></div>
     <button class="play" id="playB">Jugar</button>
@@ -377,7 +377,6 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
       <p class="lead" style="text-align:left">Arrastra cada bomba a su cesta antes de que la mecha se consuma. Si explota o la metes en la cesta equivocada, pierdes una vida.</p>
       <div class="legend">
         <div><canvas data-t="R" width="96" height="96"></canvas><p style="margin:0"><b>Bomba roja</b><span>A la cesta roja (arriba) · +1 moneda</span></p></div>
-        <div><canvas data-t="Y" width="96" height="96"></canvas><p style="margin:0"><b>Bomba amarilla</b><span>A la cesta amarilla (centro) · +1 moneda</span></p></div>
         <div><canvas data-t="B" width="96" height="96"></canvas><p style="margin:0"><b>Bomba azul</b><span>A la cesta azul (abajo) · +1 moneda</span></p></div>
         <div><canvas data-t="N" width="96" height="96"></canvas><p style="margin:0"><b>Bomba negra</b><span>A cualquier cesta. ¡Mecha muy corta! · +2 monedas</span></p></div>
         <div><canvas data-t="CO:slow" width="96" height="96"></canvas><p style="margin:0"><b>Comodín Lento</b><span>Las mechas arden más despacio 7 s</span></p></div><div><canvas data-t="CO:blast" width="96" height="96"></canvas><p style="margin:0"><b>Comodín Boom</b><span>Todas las bombas estallan sin hacerte daño · bonus</span></p></div><div><canvas data-t="CO:time" width="96" height="96"></canvas><p style="margin:0"><b>Comodín +Tiempo</b><span>+3 s en la mecha de todas las bombas</span></p></div><div><canvas data-t="CO:freeze" width="96" height="96"></canvas><p style="margin:0"><b>Comodín Hielo</b><span>Las mechas se detienen 4 s</span></p></div><div><canvas data-t="CO:double" width="96" height="96"></canvas><p style="margin:0"><b>Comodín x2 Puntos</b><span>Puntos dobles durante 10 s</span></p></div><div><canvas data-t="CO:clean" width="96" height="96"></canvas><p style="margin:0"><b>Comodín Limpiar</b><span>Despeja la pantalla de bombas</span></p></div>
@@ -397,7 +396,6 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
       <div class="lbl">Récord: <b id="rBest">0</b></div>
       <div class="cnts">
         <div class="cnt"><canvas data-rb="R" width="72" height="72"></canvas><b id="rR">0</b><span>Rojas</span></div>
-        <div class="cnt"><canvas data-rb="Y" width="72" height="72"></canvas><b id="rY">0</b><span>Amarillas</span></div>
         <div class="cnt"><canvas data-rb="B" width="72" height="72"></canvas><b id="rB">0</b><span>Azules</span></div>
         <div class="cnt"><canvas data-rb="N" width="72" height="72"></canvas><b id="rN">0</b><span>Negras</span></div>
       </div>
@@ -460,11 +458,11 @@ const ITEMS=[
  {id:'combo_light',slot:'combo',n:'Tormenta',d:'Rayos en los laterales.',p:800},
  {id:'combo_rain',slot:'combo',n:'Arcoíris',d:'Borde de colores que gira.',lv:11},
  {id:'combo_leg',slot:'combo',n:'Aura dorada',d:'Aura legendaria con destellos.',pack:1},
- {id:'bg_classic',slot:'bg',n:'Clásico',d:'Las tres franjas de siempre.',p:0},
+ {id:'bg_classic',slot:'bg',n:'Clásico',d:'Las franjas de siempre.',p:0},
  {id:'bg_night',slot:'bg',n:'Noche',d:'Franjas oscuras con estrellas.',p:1500},
  {id:'bg_neon',slot:'bg',n:'Neón retro',d:'Rejilla luminosa synthwave.',p:1500},
  {id:'bg_comic',slot:'bg',n:'Cómic',d:'Tramas y líneas de acción.',lv:14},
- {id:'bg_galaxy',slot:'bg',n:'Galaxia',d:'Nebulosas de tres colores.',pack:1},
+ {id:'bg_galaxy',slot:'bg',n:'Galaxia',d:'Nebulosas de colores.',pack:1},
  {id:'pack_leg',slot:'pack',n:'Pack legendario',d:'Explosión Supernova, combo Aura dorada y fondo Galaxia.',p:5000,gives:['boom_nova','combo_leg','bg_galaxy']}
 ];
 const ITEM={};for(const i of ITEMS)ITEM[i.id]=i;
@@ -578,8 +576,8 @@ const A={c:null,m:null,nb:null,on:P.set.sound,last:0,
 const S={state:'menu',score:0,best:P.best,startBest:0,lives:3,sorted:0,level:1,streak:0,maxStreak:0,mult:1,spawnT:0,coT:0,cleanPause:0,
   fx:{slow:0,freeze:0,double:0},shake:0,hurt:0,banner:null,dieT:0,t:0,frozenVis:0};
 const bombs=[],cos=[],rings=[],flashes=[],pops=[],held=new Map();
-const baskets=[{key:'R',name:'ROJAS',col:'#ff3b30',light:'#ff8a6a',bg:['#ff7b2c','#d3182a'],wm:'ROJA'},{key:'Y',name:'AMARILLAS',col:'#ffd000',light:'#fff27a',bg:['#ffd84a','#f29a00'],wm:'AMARILLA'},{key:'B',name:'AZULES',col:'#2f86ff',light:'#7fd0ff',bg:['#1d74ff','#08257f'],wm:'AZUL'}];
-const COL={R:['#ffb39c','#f0242d','#560208'],Y:['#fff8c4','#ffc400','#6e4300'],B:['#b0e0ff','#1d6bff','#061858'],N:['#8a8e99','#26282f','#020203']};
+const baskets=[{key:'R',name:'ROJAS',col:'#ff3b30',light:'#ff8a6a',bg:['#ff7b2c','#d3182a'],wm:'ROJA'},{key:'B',name:'AZULES',col:'#2f86ff',light:'#7fd0ff',bg:['#1d74ff','#08257f'],wm:'AZUL'}];
+const COL={R:['#ffb39c','#f0242d','#560208'],B:['#b0e0ff','#1d6bff','#061858'],N:['#8a8e99','#26282f','#020203']};
 // Cada comodín: nombre (n), etiqueta corta visible (s), descripción (d), color propio (col)
 const FX={slow:{n:'RALENTIZACIÓN',s:'LENTO',d:'Las mechas arden más despacio durante 7 s',dur:7,col:'#b07bff'},
   blast:{n:'EXPLOSIÓN TOTAL',s:'BOOM',d:'Todas las bombas estallan sin quitarte vidas y ganas bonus',col:'#ff6a1a'},
@@ -696,11 +694,11 @@ function basketSprite(style,b,w,h,mkf){
 function buildBasket(b){b.spr=basketSprite(EQ('bask'),b,b.w,b.h,mk);b.m=20}
 /* seeded random for repeatable decorations */
 function srand(seed){let s=seed>>>0||1;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
-const BGS={night:[['#3d1020','#1a0510'],['#3d2c06','#1e1302'],['#0c1d52','#040a24']],neon:[['#1c0610','#0a0208'],['#1c1404','#0a0702'],['#060c26','#02040e']],galaxy:[['#14061a','#06020c'],['#130d06','#060402'],['#050b22','#02030c']]};
+const BGS={night:[['#3d1020','#1a0510'],['#0c1d52','#040a24']],neon:[['#1c0610','#0a0208'],['#060c26','#02040e']],galaxy:[['#14061a','#06020c'],['#050b22','#02030c']]};
 /* paint the three-band background; game=true adds the watermarks and basket shadows of the play field */
 function paintBg(x,w,h,Zs,style,game){
   const rand=srand(77);
-  baskets.forEach((b,i)=>{const y0=i?Zs[i]:0,y1=i===2?h:Zs[i+1],cols=BGS[style]?BGS[style][i]:b.bg,g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);x.fillStyle=g;x.fillRect(0,y0,w,y1-y0+1);
+  baskets.forEach((b,i)=>{const y0=i?Zs[i]:0,y1=i===baskets.length-1?h:Zs[i+1],cols=BGS[style]?BGS[style][i]:b.bg,g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);x.fillStyle=g;x.fillRect(0,y0,w,y1-y0+1);
     if(style==='neon'){x.save();x.beginPath();x.rect(0,y0,w,y1-y0);x.clip();x.strokeStyle=b.col;x.globalAlpha=.35;x.lineWidth=1.5;x.shadowColor=b.col;x.shadowBlur=6;
       const hz=y0+(y1-y0)*.35;for(let k=1;k<9;k++){const yy=hz+(y1-hz)*Math.pow(k/8,1.8);x.beginPath();x.moveTo(0,yy);x.lineTo(w,yy);x.stroke()}
       for(let k=-8;k<=8;k++){x.beginPath();x.moveTo(w/2+k*w*.06,hz);x.lineTo(w/2+k*w*.3,y1);x.stroke()}x.restore()}
@@ -717,7 +715,7 @@ function paintBg(x,w,h,Zs,style,game){
     for(const b of baskets){const rg=x.createRadialGradient(b.cx,b.y+b.h*.5,0,b.cx,b.y+b.h*.5,b.w*1.1);rg.addColorStop(0,'rgba(0,0,0,.28)');rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.fillRect(0,0,w,h)}
   }
   const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(255,255,255,.2)');g.addColorStop(.5,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,.2)');
-  for(const yy of[Zs[1],Zs[2]]){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,yy,w,6);x.fillStyle=g;x.fillRect(0,yy-2,w,3)}
+  for(const yy of Zs.slice(1,-1)){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,yy,w,6);x.fillStyle=g;x.fillRect(0,yy-2,w,3)}
   const vg=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.4)');x.fillStyle=vg;x.fillRect(0,0,w,h);
 }
 function buildBg(){const [c,x]=mk(W,H);paintBg(x,W,H,Z,EQ('bg'),true);bgC=c}
@@ -726,7 +724,7 @@ function buildBg(){const [c,x]=mk(W,H);paintBg(x,W,H,Z,EQ('bg'),true);bgC=c}
 const bolts=[];
 function boltPts(x,y,a,len){const pts=[[x,y]];let px=x,py=y;const n=6;for(let i=1;i<=n;i++){const t=i/n;px=x+Math.cos(a)*len*t+rnd(-1,1)*len*.12;py=y+Math.sin(a)*len*t+rnd(-1,1)*len*.12;pts.push([px,py])}return pts}
 function explodeFX(x,y,type,big){
-  const st=EQ('boom'),sc=R/26,tint=type==='R'?'#ff3b30':type==='B'?'#3d9bff':type==='Y'?'#ffe600':'#ffd60a',dark=COL[type]?COL[type][2]:'#222';
+  const st=EQ('boom'),sc=R/26,tint=type==='R'?'#ff3b30':type==='B'?'#3d9bff':'#ffd60a',dark=COL[type]?COL[type][2]:'#222';
   const n=reduced?14:30;
   if(st==='confetti'){const cc=['#ff3b30','#ffc400','#2f86ff','#39ff14','#ffffff',tint];
     for(let i=0;i<n*1.3;i++){const a=rnd(0,TAU),v=rnd(140,520)*sc;part(x,y,Math.cos(a)*v,Math.sin(a)*v-160*sc,rnd(.8,1.4),rnd(5,9)*sc,cc[i%6],4,520,2.4)}
@@ -838,7 +836,7 @@ function mk(w,h){const c=document.createElement('canvas');made.push(c);c.width=M
 const SPR={};
 function buildSprites(){
   freeAll();
-  for(const t of['R','Y','B','N']){const h=R*1.45,[c,x]=mk(h*2,h*2);x.translate(h,h);bombBody(x,t,R);SPR[t]=c}
+  for(const t of['R','B','N']){const h=R*1.45,[c,x]=mk(h*2,h*2);x.translate(h,h);bombBody(x,t,R);SPR[t]=c}
   {const s=48,[c,x]=mk(s*2,s*2);const g=x.createRadialGradient(s,s,0,s,s,s);g.addColorStop(0,'rgba(255,255,240,1)');g.addColorStop(.18,'rgba(255,240,140,.95)');g.addColorStop(.45,'rgba(255,140,30,.45)');g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.fillRect(0,0,s*2,s*2);SPR.spark=c}
   {const s=64,[c,x]=mk(s*2,s*2);const g=x.createRadialGradient(s,s,0,s,s,s);g.addColorStop(0,'rgba(255,40,30,.75)');g.addColorStop(.55,'rgba(255,20,20,.3)');g.addColorStop(1,'rgba(255,0,0,0)');x.fillStyle=g;x.fillRect(0,0,s*2,s*2);SPR.danger=c}
   {const [c,x]=mk(20,20);drawCoin(x,10,10,9);SPR.coin=c}
@@ -855,9 +853,9 @@ function layout(){
   W=w;H=h;DPR=dpr;
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
   hudH=$('hud').offsetHeight;safeB=$('probe').offsetHeight||0;
-  mid=hudH+(H-hudH)/2;const zh=(H-safeB-hudH)/3;Z=[hudH,hudH+zh,hudH+zh*2,H];
+  mid=hudH+(H-hudH)/2;const NB=baskets.length,zh=(H-safeB-hudH)/NB;Z=[];for(let i=0;i<NB;i++)Z.push(hudH+zh*i);Z.push(H);
   R=clamp(Math.min(W,(H-hudH)*.6)*.07,18,32);
-  const bw=clamp(W*.28,86,150),bh=clamp(zh*.64,78,180);
+  const bw=clamp(W*.28,86,150),bh=clamp((H-safeB-hudH)/3*.64,78,180); // mismo tamaño de cesta que con tres franjas
   baskets.forEach((b,i)=>{b.y=Z[i]+(zh-bh)/2+(i===0?R*.15:0)});
   for(const b of baskets){b.x=8;b.w=bw;b.h=bh;b.cx=b.x+bw/2;b.cy=b.y+bh*.35;b.bump=b.bump||0}
   $('fx').style.top=(hudH+4)+'px';
@@ -870,7 +868,7 @@ function findSpot(){
   const a=area();let best=null,bd=-1;
   for(let i=0;i<16;i++){const x=rnd(a.x0,a.x1),y=rnd(a.y0,a.y1);let md=1e9;
     for(const o of bombs)md=Math.min(md,Math.hypot(o.x-x,o.y-y));for(const o of cos)md=Math.min(md,Math.hypot(o.x-x,o.y-y));
-    if(Math.abs(y-Z[1])<R*.9||Math.abs(y-Z[2])<R*.9)md*=.6;
+    if(Z.slice(1,-1).some(z=>Math.abs(y-z)<R*.9))md*=.6;
     if(x>W-R*2.9&&y>H-safeB-R*6.6)md*=.2;
     if(md>R*2.8)return{x,y};if(md>bd){bd=md;best={x,y}}}
   return best;
@@ -892,7 +890,7 @@ function reset(){
   bombs.length=0;cos.length=0;parts.length=0;rings.length=0;flashes.length=0;pops.length=0;
   Object.assign(S,{score:0,lives:maxLives(),sorted:0,level:1,streak:0,maxStreak:0,mult:1,spawnT:.6,coT:rnd(14,19),cleanPause:0,fx:{slow:0,freeze:0,double:0,shield:0,magnet:0},shake:0,hurt:0,banner:null,startBest:S.best});
 }
-function start(){A.init();if(run&&!run.done)endRun();reset();run=newRun();Missions.ensure();S.state='play';nav(null);show(null);hud();ui.coins();banner('¡A CLASIFICAR!','Rojas · Amarillas · Azules','#fff')}
+function start(){A.init();if(run&&!run.done)endRun();reset();run=newRun();Missions.ensure();S.state='play';nav(null);show(null);hud();ui.coins();banner('¡A CLASIFICAR!','Rojas · Azules','#fff')}
 function show(id){for(const o of['pause'])$(o).classList.toggle('on',o===id)}
 function pause(){if(S.state!=='play')return;S.state='pause';for(const [id,o] of held){o.held=null}held.clear();show('pause')}
 function resume(){if(S.state!=='pause')return;A.init();S.state='play';show(null)}
@@ -901,7 +899,7 @@ function toMenu(){const r=endRun();if(r&&r.ups.length)pendingUps.push(...r.ups);
 
 function spawnBomb(){
   const p=params(S.level),pos=findSpot();if(!pos)return;
-  const type=Math.random()<p.black?'N':['R','Y','B'][Math.random()*3|0];
+  const type=Math.random()<p.black?'N':['R','B'][Math.random()*2|0];
   const t0=type==='N'?Math.max(BLACK_FUSE_MIN,p.fuse*BLACK_FUSE_RATIO):p.fuse*rnd(.92,1.08);
   bombs.push({type,x:pos.x,y:pos.y,t:t0,t0,ph:rnd(0,TAU),sp:0,held:null,sinking:false,em:0,warned:false});
 }
@@ -1191,7 +1189,7 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');c
 
 /* ---------- economy ---------- */
 let run=null;
-function newRun(){return{coins:0,by:{R:0,Y:0,B:0,N:0},time:0,sec:0,recBonus:false,done:false,xp:0,wild:0,ups:[]}}
+function newRun(){return{coins:0,by:{R:0,B:0,N:0},time:0,sec:0,recBonus:false,done:false,xp:0,wild:0,ups:[]}}
 const Eco={
   add(n,opt){n=Math.max(0,Math.floor(n));if(!n)return 0;P.coins+=n;P.stats.earned+=n;if(run&&!run.done&&(S.state==='play'||S.state==='dying'))run.coins+=n;Save.soon();if(!(opt&&opt.silent))ui.coins();return n},
   spend(n){n=Math.floor(n);if(!(n>0)||P.coins<n)return false;P.coins-=n;Save.write();ui.coins();return true}
@@ -1231,7 +1229,6 @@ const Prog={
 const MT={
   sort:{t:'Encesta {g} bombas',g:100,r:50,k:'add',ic:'b',c:'#ffffff'},
   sortR:{t:'Encesta {g} bombas rojas',g:40,r:50,k:'add',ic:'b',c:'#ff3b30'},
-  sortY:{t:'Encesta {g} bombas amarillas',g:40,r:50,k:'add',ic:'b',c:'#ffc400'},
   sortB:{t:'Encesta {g} bombas azules',g:40,r:50,k:'add',ic:'b',c:'#2f86ff'},
   black:{t:'Encesta {g} bombas negras',g:12,r:60,k:'add',ic:'b',c:'#8a8e99'},
   wild:{t:'Usa {g} comodines',g:4,r:50,k:'add',ic:'w',c:'#39ff14'},
@@ -1242,12 +1239,13 @@ const MT={
   survive:{t:'Sobrevive 3 minutos en una partida',g:180,r:100,k:'max',ic:'c',c:'#b38bff',time:1},
   games:{t:'Juega {g} partidas',g:4,r:60,k:'add',ic:'p',c:'#39ff14'}
 };
-const MG=[['sort','sort','sort','sortR','sortY','sortB','black','wild'],['streak','streak','streak30','score','phase'],['survive','survive','games']];
+const MG=[['sort','sort','sort','sortR','sortB','black','wild'],['streak','streak','streak30','score','phase'],['survive','survive','games']];
 const MICON={b:'<circle cx="11" cy="14" r="7" fill="currentColor"/><path d="M16 9l3-3M19 3v2M22 6h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',w:'<path d="M12 3l9 16H3z" fill="currentColor"/>',f:'<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-6 0-8z" fill="currentColor"/>',s:'<path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z" fill="currentColor"/>',u:'<path d="M12 4l7 8h-4v8H9v-8H5z" fill="currentColor"/>',c:'<circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',p:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>'};
 const Missions={
   day(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},
   msToNext(){const d=new Date(),n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);return n-d},
   ensure(){const day=this.day();const m=P.mis;
+    if(m&&Array.isArray(m.list))for(const x of m.list)if(x&&x.id==='sortY')x.id='sortB'; // ya no hay bombas amarillas
     if(m&&m.day===day&&Array.isArray(m.list)&&m.list.length===3&&m.list.every(x=>MT[x.id]))return false;
     let h=0;for(const ch of day)h=(h*31+ch.charCodeAt(0))|0;const r=srand(h);
     P.mis={day,list:MG.map(g=>({id:g[Math.floor(r()*g.length)],p:0,claimed:false,told:false})),bonus:false};Save.write();return true},
@@ -1326,16 +1324,16 @@ function drawCoin(x,cx,cy,r){const g=x.createRadialGradient(cx-r*.3,cy-r*.35,r*.
 function drawCoinPile(c){const [x,w,h]=fitCanvas(c);x.clearRect(0,0,w,h);const pts=[[.5,.62,.2],[.32,.7,.15],[.68,.7,.15],[.42,.45,.13],[.6,.46,.13],[.5,.3,.12]];for(const p of pts)drawCoin(x,w*p[0],h*p[1],w*p[2])}
 
 /* ---------- item art (shop cards, prize windows) ---------- */
-const MINIB=[{key:'R',name:'ROJAS',col:'#ff3b30'},{key:'Y',name:'AMARILLAS',col:'#ffd000'},{key:'B',name:'AZULES',col:'#2f86ff'}];
+const MINIB=[{key:'R',name:'ROJAS',col:'#ff3b30'},{key:'B',name:'AZULES',col:'#2f86ff'}];
 function drawItemArt(c,it,t){
   const [x,w,h]=fitCanvas(c);x.clearRect(0,0,w,h);const slot=it.slot,st=it.id.slice(it.id.indexOf('_')+1);
-  if(slot==='bask'){x.fillStyle='#14152a';x.fillRect(0,0,w,h);const bw=w*.3,bh=bw*1.25;MINIB.forEach((b,i)=>{const s=basketSprite(st,b,bw,bh,mkc);x.drawImage(s,w*(.18+i*.32)-bw/2-20,h*.55-bh/2-20,bw+40,bh+40)});return}
-  if(slot==='bomb'){x.fillStyle='#14152a';x.fillRect(0,0,w,h);const r=Math.min(w*.13,h*.2);['R','Y','B','N'].forEach((t,i)=>{x.save();x.translate(w*(.16+i*.23),h*(i%2?.6:.45));bombBody(x,t,r,st);x.restore()});return}
-  if(slot==='bg'){const Zs=[0,h/3,h*2/3,h];paintBg(x,w,h,Zs,st,false);return}
+  if(slot==='bask'){x.fillStyle='#14152a';x.fillRect(0,0,w,h);const bw=w*.3,bh=bw*1.25;MINIB.forEach((b,i)=>{const s=basketSprite(st,b,bw,bh,mkc);x.drawImage(s,w*(.3+i*.4)-bw/2-20,h*.55-bh/2-20,bw+40,bh+40)});return}
+  if(slot==='bomb'){x.fillStyle='#14152a';x.fillRect(0,0,w,h);const r=Math.min(w*.13,h*.2);['R','B','N'].forEach((t,i)=>{x.save();x.translate(w*(.22+i*.28),h*(i%2?.6:.45));bombBody(x,t,r,st);x.restore()});return}
+  if(slot==='bg'){const Zs=[0,h/2,h];paintBg(x,w,h,Zs,st,false);return}
   if(slot==='boom'){boomPreview(x,w,h,t||1.2,st);return}
   if(slot==='combo'){x.fillStyle='#14152a';x.fillRect(0,0,w,h);comboEdge(x,w,h,t||.5,st,2);x.textAlign='center';x.textBaseline='middle';x.font=`${Math.round(h*.24)}px Bungee, Rubik, sans-serif`;x.lineWidth=6;x.strokeStyle='rgba(0,0,0,.6)';x.lineJoin='round';
     const col=st==='rain'?`hsl(${((t||0)*140)%360},100%,65%)`:COMBO_COL[st]||'#ffd60a';x.strokeText('COMBO x3',w/2,h/2);x.fillStyle=col;x.fillText('COMBO x3',w/2,h/2);return}
-  if(slot==='pack'){const a=t||1.2;x.save();boomPreview(x,w*.5,h,a,'nova');x.restore();x.save();x.translate(w*.5,0);const Zs=[0,h/3,h*2/3,h];paintBg(x,w*.5,h,Zs,'galaxy',false);comboEdge(x,w*.5,h,a,'leg',2);x.restore();
+  if(slot==='pack'){const a=t||1.2;x.save();boomPreview(x,w*.5,h,a,'nova');x.restore();x.save();x.translate(w*.5,0);const Zs=[0,h/2,h];paintBg(x,w*.5,h,Zs,'galaxy',false);comboEdge(x,w*.5,h,a,'leg',2);x.restore();
     x.textAlign='center';x.font=`${Math.round(h*.13)}px Bungee, Rubik, sans-serif`;x.fillStyle='#ffe680';x.strokeStyle='rgba(0,0,0,.6)';x.lineWidth=5;x.strokeText('LEGENDARIO',w/2,h*.88);x.fillText('LEGENDARIO',w/2,h*.88)}
 }
 
@@ -1442,17 +1440,17 @@ const Modal={q:[],on:false,
 let pendingUps=[];
 function queueUps(ups){for(const u of ups)Modal.push({title:'¡Subes de nivel!',lv:u.lv,text:'Has llegado al nivel '+u.lv+'.',gifts:[COIN+' +'+u.coins+' monedas',...u.items.map(i=>'Desbloqueado: '+esc(i.n)+' ('+SLOTN[i.slot].toLowerCase()+')')]});if(ups.length){ui.level();ui.coins()}}
 
-/* ---------- menu hero: bombs falling into the three baskets ---------- */
+/* ---------- menu hero: bombs falling into the baskets ---------- */
 const Hero={raf:0,spr:{},bk:[],bombs:[],sp:[],t:0,last:0,w:0,h:0,
   build(){const c=$('hero');if(!c)return;const r=c.getBoundingClientRect();this.w=r.width;this.h=r.height;if(this.w<10||this.h<10)return;
     const bw=Math.min(this.w*.24,this.h*.42),bh=bw*1.2;this.bw=bw;this.bh=bh;this.r=Math.max(10,bw*.17);
-    this.bk=MINIB.map((b,i)=>({b,x:this.w*(.2+i*.3),y:this.h-bh-4,bump:0,spr:basketSprite(EQ('bask'),b,bw,bh,mkc)}));
-    for(const t of['R','Y','B','N']){const h=this.r*1.45,[c2,x]=mkc(h*2,h*2);x.translate(h,h);bombBody(x,t,this.r);this.spr[t]=c2}},
+    this.bk=MINIB.map((b,i)=>({b,x:this.w*(.3+i*.4),y:this.h-bh-4,bump:0,spr:basketSprite(EQ('bask'),b,bw,bh,mkc)}));
+    for(const t of['R','B','N']){const h=this.r*1.45,[c2,x]=mkc(h*2,h*2);x.translate(h,h);bombBody(x,t,this.r);this.spr[t]=c2}},
   start(){this.build();cancelAnimationFrame(this.raf);this.last=0;const f=now=>{if(cur!=='home'||!$('home').classList.contains('on'))return;this.frame(now);this.raf=requestAnimationFrame(f)};this.raf=requestAnimationFrame(f)},
   stop(){cancelAnimationFrame(this.raf)},
   frame(now){const c=$('hero');const [x,w,h]=fitCanvas(c);if(Math.abs(w-this.w)>2||Math.abs(h-this.h)>2)this.build();if(!this.bk.length)return;
     const dt=this.last?Math.min(.05,(now-this.last)/1000):0;this.last=now;this.t+=dt;
-    if(!this.next||this.t>this.next){this.next=this.t+(reduced?1.1:.6);const ti=Math.random()*3|0,type=Math.random()<.12?'N':MINIB[ti].key,k=type==='N'?ti:MINIB.findIndex(b=>b.key===type),bk=this.bk[k];
+    if(!this.next||this.t>this.next){this.next=this.t+(reduced?1.1:.6);const ti=Math.random()*MINIB.length|0,type=Math.random()<.12?'N':MINIB[ti].key,k=type==='N'?ti:MINIB.findIndex(b=>b.key===type),bk=this.bk[k];
       this.bombs.push({type,sx:w*.5+rnd(-w*.3,w*.3),sy:-this.r*2,tx:bk.x,ty:bk.y+this.bh*.12,bk,t:0,d:rnd(.85,1.15),rot:rnd(-3,3)})}
     x.clearRect(0,0,w,h);
     const g=x.createRadialGradient(w/2,h*.75,0,w/2,h*.75,w*.6);g.addColorStop(0,'rgba(255,255,255,.08)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
@@ -1494,7 +1492,7 @@ setInterval(()=>{if(cur==='home'&&S.state!=='play')ui.badges();if(cur==='whl'&&!
 /* ---------- end of a game: experience, missions, results ---------- */
 function endRun(){
   if(!run||run.done)return null;
-  const ok=run.by.R+run.by.Y+run.by.B+run.by.N;
+  const ok=run.by.R+run.by.B+run.by.N;
   Missions.ev('games',1);Missions.ev('score',S.score);Missions.ev('phase',S.level);Missions.ev('streak',S.maxStreak);Missions.ev('survive',run.time);
   run.done=true;
   run.xp=10+ok*2+Math.floor(S.score/40)+S.maxStreak;
@@ -1509,7 +1507,7 @@ function showResults(){
   $('rTitle').textContent=nr?'¡Nuevo récord!':'Game over';$('rTitle').style.color=nr?'#ffd23f':'';
   $('rTag').innerHTML=r.recBonus?'<span class="rtag">Récord superado: +20 monedas</span>':'';
   $('rBest').textContent=fmt(P.best);$('rCombo').textContent=S.maxStreak;$('rPhase').textContent=S.level;$('rTime').textContent=hms(r.time*1000);
-  for(const t of['R','Y','B','N'])$('r'+t).textContent=r.by[t];
+  for(const t of['R','B','N'])$('r'+t).textContent=r.by[t];
   $('rRecLn').style.display=r.recBonus?'flex':'none';$('rXp').textContent='+'+fmt(r.xp)+' XP';$('shareMsg').textContent='';
   document.querySelectorAll('canvas[data-rb]').forEach(c=>{const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,72,72);x.translate(34,40);bombBody(x,c.dataset.rb,22)});
   const count=(el,to,ms)=>{const t0=performance.now();const f=now=>{const q=Math.min(1,(now-t0)/ms);$(el).textContent=fmt(to*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
@@ -1525,7 +1523,7 @@ function showResults(){
   const el=$('intro'),c=$('ic');if(!el||!c)return;if(!P.set.intro){el.remove();return}const x=c.getContext('2d');
   let t0=0,done=false,w=0,h=0,d=1,boomed=false,lastT=0;const sp=[];
   const DUR=3,GROW=2.3,BOOM=2.4;
-  const BANDS=[['#ffd84a','#f29a00'],['#1d74ff','#08257f'],['#ff7b2c','#d3182a']];
+  const BANDS=[['#ff7b2c','#d3182a'],['#1d74ff','#08257f']];
   function size(){const r=el.getBoundingClientRect();w=r.width||innerWidth;h=r.height||innerHeight;d=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,Math.round(w*d));c.height=Math.max(1,Math.round(h*d))}
   function finish(){if(done)return;done=true;el.classList.add('out');setTimeout(()=>el.remove(),500)}
   el.addEventListener('pointerdown',finish);
@@ -1538,8 +1536,8 @@ function showResults(){
     x.save();x.translate(r*.56,-r*.56);x.rotate(Math.PI/4);const cg=x.createLinearGradient(-r*.25,0,r*.25,0);cg.addColorStop(0,'#555b66');cg.addColorStop(.45,'#e3e7ee');cg.addColorStop(1,'#353a43');x.fillStyle=cg;rr(x,-r*.25,-r*.44,r*.5,r*.44,r*.07);x.fill();x.restore();
     const g=x.createRadialGradient(-r*.35,-r*.4,r*.08,0,0,r*1.05);g.addColorStop(0,'#8a8e99');g.addColorStop(.42,'#26282f');g.addColorStop(1,'#020203');
     x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,TAU);x.fill();x.lineWidth=r*.07;x.strokeStyle='rgba(0,0,0,.5)';x.stroke();
-    const rot=t*1.6,cols=['#ff3b30','#ffd000','#2f86ff'];x.lineCap='round';
-    for(let i=0;i<3;i++){x.strokeStyle=cols[i];x.lineWidth=r*.16;x.beginPath();x.arc(0,0,r*.62,rot+i*TAU/3+.18,rot+(i+1)*TAU/3-.18);x.stroke()}
+    const rot=t*1.6,cols=['#ff3b30','#2f86ff'];x.lineCap='round';
+    for(let i=0;i<2;i++){x.strokeStyle=cols[i];x.lineWidth=r*.16;x.beginPath();x.arc(0,0,r*.62,rot+i*TAU/2+.18,rot+(i+1)*TAU/2-.18);x.stroke()}
     x.save();x.translate(-r*.38,-r*.44);x.rotate(-.7);x.fillStyle='rgba(255,255,255,.72)';x.beginPath();x.ellipse(0,0,r*.3,r*.14,0,0,TAU);x.fill();x.restore();
     const sx=tx*r,sy=ty*r,sr=r*(.55+Math.random()*.25);x.globalCompositeOperation='lighter';
     const sg=x.createRadialGradient(sx,sy,0,sx,sy,sr);sg.addColorStop(0,'rgba(255,255,240,1)');sg.addColorStop(.2,'rgba(255,235,120,.95)');sg.addColorStop(.5,'rgba(255,140,30,.45)');sg.addColorStop(1,'rgba(255,60,0,0)');
@@ -1552,8 +1550,8 @@ function showResults(){
     if(Math.abs(el.clientWidth-w)>1||Math.abs(el.clientHeight-h)>1)size();
     if(w<10||h<10)return;
     x.setTransform(d,0,0,d,0,0);
-    for(let i=0;i<3;i++){const y0=h*i/3,y1=h*(i+1)/3,g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,BANDS[i][0]);g.addColorStop(1,BANDS[i][1]);x.fillStyle=g;x.fillRect(0,y0,w,y1-y0+1)}
-    x.fillStyle='rgba(255,255,255,.85)';x.fillRect(0,h/3-1.5,w,3);x.fillRect(0,h*2/3-1.5,w,3);
+    for(let i=0;i<2;i++){const y0=h*i/2,y1=h*(i+1)/2,g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,BANDS[i][0]);g.addColorStop(1,BANDS[i][1]);x.fillStyle=g;x.fillRect(0,y0,w,y1-y0+1)}
+    x.fillStyle='rgba(255,255,255,.85)';x.fillRect(0,h/2-1.5,w,3);
     const vg=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.3,w/2,h/2,Math.max(w,h)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.35)');x.fillStyle=vg;x.fillRect(0,0,w,h);
     const g=Math.min(1,t/GROW),e=g*g*(3-2*g),full=Math.min(w,h*.7)*.27;
     let s=.12+.88*e;s*=1+(.03+.06*g)*Math.sin(t*(7+g*22));
@@ -1561,7 +1559,7 @@ function showResults(){
     if(t<BOOM){
       const [px,py]=bomb(cx+jx,cy+jy,full*s,Math.max(.12,1-g*.88),t);
       for(let i=0;i<3;i++){const a=rnd(0,TAU),v=rnd(40,160)*(.4+s);sp.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,l:rnd(.25,.5),L:.5,c:Math.random()<.5?'#ffd23f':'#ff8a1f',r:rnd(1.5,3.5)})}
-    }else if(!boomed){boomed=true;for(let i=0;i<90;i++){const a=rnd(0,TAU),v=rnd(150,700);sp.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:rnd(.4,.9),L:.9,c:['#fff6c2','#ffd23f','#ff9a1f','#ff3b30','#2f86ff','#ffd000'][i%6],r:rnd(3,7)})}}
+    }else if(!boomed){boomed=true;for(let i=0;i<90;i++){const a=rnd(0,TAU),v=rnd(150,700);sp.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:rnd(.4,.9),L:.9,c:['#fff6c2','#ffd23f','#ff9a1f','#ff3b30','#2f86ff','#ff3b30'][i%6],r:rnd(3,7)})}}
     x.globalCompositeOperation='lighter';
     for(let i=sp.length-1;i>=0;i--){const p=sp[i];p.l-=dt;if(p.l<=0){sp.splice(i,1);continue}p.vx*=1-1.8*dt;p.vy=p.vy*(1-1.8*dt)+260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
       x.globalAlpha=Math.min(1,p.l/p.L*1.5);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,TAU);x.fill()}
@@ -1571,7 +1569,7 @@ function showResults(){
     if(ta>0){const ty=cy+full*1.55,fs=Math.round(Math.min(w*.13,56)),sc=.85+.15*ta;
       x.save();x.globalAlpha=ta;x.translate(w/2,ty);x.scale(sc,sc);x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
       x.font=fs+'px Bungee, Rubik, sans-serif';x.lineWidth=fs*.16;x.strokeStyle='rgba(0,0,0,.55)';x.strokeText('BOMBAS',0,0);x.fillStyle='#fff';x.fillText('BOMBAS',0,0);
-      const f2=Math.round(fs*.62);x.font=f2+'px Bungee, Rubik, sans-serif';x.lineWidth=f2*.18;x.strokeText('DE COLORES',0,fs*.85);x.fillStyle='#ffe14a';x.fillText('DE COLORES',0,fs*.85);
+      const f2=Math.round(fs*.62);x.font=f2+'px Bungee, Rubik, sans-serif';x.lineWidth=f2*.18;x.strokeText('DE COLORES',0,fs*.85);{const a='DE CO',wa=x.measureText(a).width,wt=x.measureText('DE COLORES').width,al=x.textAlign;x.textAlign='left';x.fillStyle='#ff4632';x.fillText(a,-wt/2,fs*.85);x.fillStyle='#3d8dff';x.fillText('LORES',-wt/2+wa,fs*.85);x.textAlign=al}
       x.restore()}
     // explosion flash and shock ring
     if(t>=BOOM){const k=clamp((t-BOOM)/(DUR-BOOM),0,1);
