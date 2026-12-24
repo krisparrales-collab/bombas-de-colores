@@ -156,7 +156,8 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
 .tile.whl.ready svg{animation:spin 3s linear infinite}
 .badge{position:absolute;top:-7px;right:-5px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--ok);color:#062b00;font:13px/26px Bungee,Rubik,sans-serif;font-style:normal;box-shadow:0 2px 0 rgba(0,0,0,.45);animation:wob .6s ease-in-out infinite alternate}
 .badge:empty{display:none}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.row2 .mini{font-size:clamp(12px,3.6vw,15px);gap:6px;padding:0 4px;white-space:nowrap}
 .mini{min-height:46px;border-radius:14px;border:0;background:rgba(255,255,255,.1);color:#fff;font:700 15px Rubik,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .mini svg{width:20px;height:20px}
 
@@ -333,6 +334,7 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
       <button class="tile whl" id="tWhl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>Ruleta<small id="tWhlS">Diaria</small><em class="badge" id="bWhl"></em></button>
     </div>
     <div class="row2">
+      <button class="mini" id="tSkins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="14" r="7"/><path d="M15.5 8.5l2-2M17 4l.5 1.5M20 7l-1.5-.5"/></svg>Skins</button>
       <button class="mini" id="tHow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.1"/></svg>Cómo jugar</button>
       <button class="mini" id="tSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ajustes</button>
     </div>
@@ -342,6 +344,11 @@ h2{font:clamp(34px,11vw,48px)/1.05 Bungee,sans-serif;margin:0 0 10px;color:#ff46
     <div class="hd"><button class="back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><h3>Tienda</h3><span class="cp"><i class="coin"></i><b data-coins>0</b></span></div>
     <div class="tabs" id="shopTabs"></div>
     <div class="body"><div class="grid" id="shopGrid"></div></div>
+  </section>
+
+  <section class="scr" id="skins" aria-label="Skins de bomba">
+    <div class="hd"><button class="back" data-back aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><h3>Skins</h3></div>
+    <div class="body"><p class="shopnote">Elige el aspecto de tus bombas. Es solo visual: el juego funciona igual con todas.</p><div class="grid" id="skinGrid"></div><p class="shopnote" style="margin-top:12px">Consigue más skins en la Tienda, en la pestaña Bombas.</p></div>
   </section>
 
   <section class="scr" id="mis" aria-label="Misiones diarias">
@@ -442,6 +449,7 @@ const ITEMS=[
  {id:'bask_chrome',slot:'bask',n:'Cromo',d:'Acero pulido de alta gama.',lv:3},
  {id:'bask_candy',slot:'bask',n:'Caramelo',d:'Rayas de bastón dulce.',wheel:1},
  {id:'bomb_classic',slot:'bomb',n:'Clásica',d:'La bomba de siempre.',p:0},
+ {id:'bomb_furiosa',slot:'bomb',n:'Bomba Furiosa',d:'Cara de enfado, contorno grueso y mecha de cuerda.',p:0},
  {id:'bomb_stripe',slot:'bomb',n:'Rayas',d:'Brillo con rayas diagonales.',p:750},
  {id:'bomb_cyber',slot:'bomb',n:'Cíber',d:'Circuitos de neón encendidos.',p:750},
  {id:'bomb_pixel',slot:'bomb',n:'Píxel',d:'Estilo retro de 8 bits.',p:750},
@@ -470,6 +478,8 @@ const SLOTS=['bask','bomb','boom','combo','bg'];
 const SLOTN={excl:'★ Exclusivos',lives:'♥ Vidas',bask:'Cestas',bomb:'Bombas',boom:'Explosiones',combo:'Combos',bg:'Fondos',pack:'Legendario'};
 
 /* ================= AJUSTES FÁCILES DE CAMBIAR ================= */
+/* Skins de bomba que todo el mundo tiene sin comprarlas (la Clásica siempre está) */
+const FREE_SKINS=['bomb_furiosa'];
 /* Ritmo de salida de las bombas: segundos entre una bomba y la siguiente */
 const SPAWN_INTERVAL_START=1.80;  // fase 1: 1,80 s entre apariciones
 const SPAWN_INTERVAL_FACTOR=0.975; // cada fase multiplica el intervalo por esto (0.975 = 2,5 % más rápido por fase)
@@ -516,7 +526,7 @@ const LIFE_SVG='<svg viewBox="0 0 24 24"><path fill="#ff2d55" stroke="#ffd23f" s
 /* ---------- save: everything the player earns, kept on this device ---------- */
 const SKEY='bombas.save.v1';
 function defSave(){const eq={};for(const s of SLOTS)eq[s]=s+'_classic';
-  return{v:1,coins:0,xp:0,lv:1,best:0,owned:SLOTS.map(s=>s+'_classic'),eq,mis:null,lastSpin:0,inv:{shield:0,magnet:0,heart:0},extraLives:0,set:{sound:true,vib:true,intro:true,lowfx:false},stats:{games:0,sorted:0,earned:0,time:0}}}
+  return{v:1,coins:0,xp:0,lv:1,best:0,owned:[...SLOTS.map(s=>s+'_classic'),...FREE_SKINS],eq,mis:null,lastSpin:0,inv:{shield:0,magnet:0,heart:0},extraLives:0,set:{sound:true,vib:true,intro:true,lowfx:false},stats:{games:0,sorted:0,earned:0,time:0}}}
 const Save={d:null,t:0,ok:true,
   load(){
     let d=null;try{d=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){d=null}
@@ -619,10 +629,11 @@ function specular(c,r){
   c.save();c.translate(-r*.38,-r*.44);c.rotate(-.7);c.fillStyle='rgba(255,255,255,.72)';c.beginPath();c.ellipse(0,0,r*.3,r*.14,0,0,TAU);c.fill();c.restore();
   c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.arc(-r*.06,-r*.66,r*.06,0,TAU);c.fill();
 }
-function bombBody(c,type,r,style){
+function bombBody(c,type,r,style,tense){
   style=style||EQ('bomb');
   const [l,m,d]=COL[type];
   c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(r*.1,r*1.04,r*.78,r*.18,0,0,TAU);c.fill();
+  if(style==='furiosa'){furiosaBomb(c,type,r,tense);return}
   if(style==='pixel'){pixelBomb(c,type,r);return}
   bombCap(c,r,style==='cyber');
   if(style==='planet'){c.save();c.rotate(-.35);c.strokeStyle=l;c.lineWidth=r*.16;c.beginPath();c.ellipse(0,0,r*1.42,r*.36,0,Math.PI,TAU);c.stroke();c.restore()}
@@ -650,6 +661,48 @@ function bombBody(c,type,r,style){
   if(type==='N'&&style==='cyber'){c.fillStyle='#ffd60a';c.font=`${Math.round(r*.7)}px Bungee, Rubik, sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('!',0,r*.06)}
   if(style==='planet'){c.save();c.rotate(-.35);c.strokeStyle=l;c.lineWidth=r*.16;c.beginPath();c.ellipse(0,0,r*1.42,r*.36,0,0,Math.PI);c.stroke();c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=r*.04;c.beginPath();c.ellipse(0,0,r*1.42,r*.3,0,0,Math.PI);c.stroke();c.restore()}
   specular(c,r);
+}
+/* Bomba Furiosa: dibujo original por código. tense=true: a punto de explotar (ojos más cerrados, boca más apretada) */
+const FURIOSA_BODY={N:['#4b5672','#1c2234','#06080e']}; // negra azulada; rojas y azules usan su color normal
+function furiosaBomb(c,type,r,tense){
+  const [l,m,d]=FURIOSA_BODY[type]||COL[type],ol='#05060a';
+  // tapa metálica (misma posición que la clásica, donde nace la mecha)
+  c.save();c.translate(r*.56,-r*.56);c.rotate(Math.PI/4);
+  const cg=c.createLinearGradient(-r*.27,0,r*.27,0);cg.addColorStop(0,'#3a4050');cg.addColorStop(.42,'#d3d9e4');cg.addColorStop(1,'#262b36');
+  c.fillStyle=cg;rr(c,-r*.27,-r*.46,r*.54,r*.46,r*.08);c.fill();c.lineWidth=r*.09;c.strokeStyle=ol;c.stroke();
+  c.fillStyle='rgba(255,255,255,.55)';c.fillRect(-r*.17,-r*.38,r*.08,r*.28);c.restore();
+  // cuerpo
+  const g=c.createRadialGradient(-r*.38,-r*.42,r*.06,0,0,r*1.05);g.addColorStop(0,l);g.addColorStop(.45,m);g.addColorStop(1,d);
+  c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,TAU);c.fill();
+  // reflejo morado en el borde derecho
+  c.save();c.beginPath();c.arc(0,0,r,0,TAU);c.clip();c.strokeStyle='rgba(176,118,255,.7)';c.lineWidth=r*.14;c.beginPath();c.arc(-r*.08,0,r*.93,-.75,.95);c.stroke();c.strokeStyle='rgba(205,170,255,.55)';c.lineWidth=r*.05;c.beginPath();c.arc(-r*.08,0,r*.9,-.45,.55);c.stroke();c.restore();
+  // contorno negro grueso
+  c.lineWidth=r*.13;c.strokeStyle=ol;c.beginPath();c.arc(0,0,r,0,TAU);c.stroke();
+  // brillo arriba a la izquierda
+  c.save();c.translate(-r*.44,-r*.5);c.rotate(-.65);c.fillStyle='rgba(255,255,255,.82)';c.beginPath();c.ellipse(0,0,r*.23,r*.11,0,0,TAU);c.fill();c.restore();
+  c.fillStyle='rgba(255,255,255,.82)';c.beginPath();c.arc(-r*.17,-r*.7,r*.055,0,TAU);c.fill();
+  // ojos grandes y enfadados
+  const k=tense?.07:0;
+  for(const sg of[-1,1]){const ex=sg*r*.34,ey=-r*.05,inX=ex-sg*r*.3,outX=ex+sg*r*.3;
+    c.save();c.beginPath();c.ellipse(ex,ey,r*.24,r*.26,0,0,TAU);c.fillStyle='#fff';c.fill();c.clip();
+    c.fillStyle='#c9bdf0';c.beginPath();c.ellipse(ex,ey+r*.2,r*.26,r*.1,0,0,TAU);c.fill(); // sombra lila abajo
+    c.fillStyle=ol;c.beginPath();c.arc(ex-sg*r*.07,ey+r*.08,r*.115,0,TAU);c.fill(); // pupila
+    c.fillStyle='#fff';c.beginPath();c.arc(ex-sg*r*.07-r*.035,ey+r*.045,r*.04,0,TAU);c.fill();
+    c.fillStyle=d;c.beginPath();c.moveTo(outX,ey-r*.6);c.lineTo(outX,ey-r*(.2-k));c.lineTo(inX,ey+r*(.01+k));c.lineTo(inX,ey-r*.6);c.closePath();c.fill(); // párpado inclinado
+    c.restore();
+    c.lineWidth=r*.065;c.strokeStyle=ol;c.beginPath();c.ellipse(ex,ey,r*.24,r*.26,0,0,TAU);c.stroke();
+    // ceja gruesa inclinada hacia el centro
+    c.lineCap='round';c.lineWidth=r*.15;c.beginPath();c.moveTo(outX+sg*r*.02,ey-r*(.34-k*.5));c.lineTo(ex-sg*r*.22,ey-r*(.1-k));c.stroke();
+  }
+  // boca de enfado: dientes apretados con las comisuras hacia abajo
+  const M=tense?{x:.36,y:.7,t:.2,b:.66}:{x:.42,y:.66,t:.06,b:.7};
+  const mouth=()=>{c.beginPath();c.moveTo(-r*M.x,r*M.y);c.quadraticCurveTo(0,r*M.t,r*M.x,r*M.y);c.quadraticCurveTo(0,r*M.b,-r*M.x,r*M.y);c.closePath()};
+  mouth();c.fillStyle='#f6f6fb';c.fill();
+  c.save();mouth();c.clip();c.strokeStyle=ol;c.lineWidth=r*(tense?.05:.045);
+  c.beginPath();c.moveTo(-r*M.x,r*M.y);c.quadraticCurveTo(0,r*(M.t+M.b)/2,r*M.x,r*M.y);c.stroke();
+  for(const tx of tense?[-.2,-.07,.07,.2]:[-.21,0,.21]){c.beginPath();c.moveTo(r*tx,0);c.lineTo(r*tx,r);c.stroke()}
+  c.restore();
+  mouth();c.lineJoin='round';c.lineWidth=r*.075;c.strokeStyle=ol;c.stroke();
 }
 function pixelBomb(c,type,r){
   const [l,m,d]=COL[type],n=12,cs=r*2/n;
@@ -836,7 +889,8 @@ function mk(w,h){const c=document.createElement('canvas');made.push(c);c.width=M
 const SPR={};
 function buildSprites(){
   freeAll();
-  for(const t of['R','B','N']){const h=R*1.45,[c,x]=mk(h*2,h*2);x.translate(h,h);bombBody(x,t,R);SPR[t]=c}
+  for(const t of['R','B','N']){const h=R*1.45,[c,x]=mk(h*2,h*2);x.translate(h,h);bombBody(x,t,R);SPR[t]=c;
+    if(EQ('bomb')==='furiosa'){const [c2,x2]=mk(h*2,h*2);x2.translate(h,h);bombBody(x2,t,R,'furiosa',true);SPR[t+'_t']=c2}}
   {const s=48,[c,x]=mk(s*2,s*2);const g=x.createRadialGradient(s,s,0,s,s,s);g.addColorStop(0,'rgba(255,255,240,1)');g.addColorStop(.18,'rgba(255,240,140,.95)');g.addColorStop(.45,'rgba(255,140,30,.45)');g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.fillRect(0,0,s*2,s*2);SPR.spark=c}
   {const s=64,[c,x]=mk(s*2,s*2);const g=x.createRadialGradient(s,s,0,s,s,s);g.addColorStop(0,'rgba(255,40,30,.75)');g.addColorStop(.55,'rgba(255,20,20,.3)');g.addColorStop(1,'rgba(255,0,0,0)');x.fillStyle=g;x.fillRect(0,0,s*2,s*2);SPR.danger=c}
   {const [c,x]=mk(20,20);drawCoin(x,10,10,9);SPR.coin=c}
@@ -1020,7 +1074,8 @@ function drawBomb(b){
   if(b.sp<.32){const t=b.sp/.32;s*=1+2.7*Math.pow(t-1,3)+1.7*Math.pow(t-1,2)}
   if(b.sinking)s*=Math.max(.05,1-b.sk/.28);
   if(b.held!=null)s*=1.14;
-  let jx=0,jy=0;if(frac<.2&&!fr&&!b.sinking&&!reduced){jx=rnd(-1,1)*R*.07;jy=rnd(-1,1)*R*.07}
+  const fur=SPR[b.type+'_t']&&EQ('bomb')==='furiosa';
+  let jx=0,jy=0;if(frac<(fur?.32:.2)&&!fr&&!b.sinking&&!reduced){const a=fur?R*(.04+.08*(1-frac/.32)):R*.07;jx=rnd(-1,1)*a;jy=rnd(-1,1)*a}
   ctx.save();ctx.translate(b.x+jx,b.y+jy);
   const danger=frac<.32&&!b.sinking,blink=danger&&Math.sin(b.ph*2)>.2;
   if(danger){const a=.55+.45*Math.sin(b.ph*2),gs=R*2.3*(1+(1-frac));ctx.globalAlpha=a;ctx.drawImage(SPR.danger,-gs,-gs,gs*2,gs*2);ctx.globalAlpha=1}
@@ -1031,14 +1086,17 @@ function drawBomb(b){
   // fuse
   const n=FUSE.length-1,e=frac*n,k=Math.floor(e),[tx,ty]=fuseTip(frac);
   ctx.beginPath();ctx.moveTo(FUSE[0][0]*R,FUSE[0][1]*R);for(let i=1;i<=k;i++)ctx.lineTo(FUSE[i][0]*R,FUSE[i][1]*R);ctx.lineTo(tx*R,ty*R);
-  ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#3a2612';ctx.lineWidth=R*.18;ctx.stroke();ctx.strokeStyle='#d9b07a';ctx.lineWidth=R*.1;ctx.stroke();
+  ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=fur?'#05060a':'#3a2612';ctx.lineWidth=R*(fur?.22:.18);ctx.stroke();ctx.strokeStyle=fur?'#e0b45c':'#d9b07a';ctx.lineWidth=R*(fur?.13:.1);ctx.stroke();
+  if(fur){ctx.setLineDash([R*.07,R*.09]);ctx.strokeStyle='#8a5a1c';ctx.lineWidth=R*.13;ctx.lineCap='butt';ctx.stroke();ctx.setLineDash([]);ctx.lineCap='round'} // trenzado de cuerda
   ctx.fillStyle='#1a1008';ctx.beginPath();ctx.arc(tx*R,ty*R,R*.1,0,TAU);ctx.fill();
-  const h=R*1.45;ctx.drawImage(SPR[b.type],-h,-h,h*2,h*2);
-  if(blink){ctx.fillStyle=frac<.15?'rgba(255,60,40,.5)':'rgba(255,255,255,.42)';ctx.beginPath();ctx.arc(0,0,R,0,TAU);ctx.fill()}
+  const h=R*1.45;ctx.drawImage(fur&&danger?SPR[b.type+'_t']:SPR[b.type],-h,-h,h*2,h*2);
+  if(fur&&danger){ctx.fillStyle=`rgba(255,40,25,${(.12+.18*(1-frac/.32))*(.8+.2*Math.sin(b.ph*2))})`;ctx.beginPath();ctx.arc(0,0,R,0,TAU);ctx.fill()} // se pone rojiza
+  else if(blink){ctx.fillStyle=frac<.15?'rgba(255,60,40,.5)':'rgba(255,255,255,.42)';ctx.beginPath();ctx.arc(0,0,R,0,TAU);ctx.fill()}
   if(fr){ctx.strokeStyle='rgba(190,245,255,.9)';ctx.lineWidth=3;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(0,0,R*1.04,0,TAU);ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle='rgba(160,230,255,.25)';ctx.beginPath();ctx.arc(0,0,R,0,TAU);ctx.fill()}
   if(!b.sinking&&frac>0){const ss=fr?R*.35:R*(.5+Math.random()*.38);ctx.globalCompositeOperation='lighter';
-    if(fr){ctx.globalAlpha=.5}ctx.drawImage(SPR.spark,tx*R-ss,ty*R-ss,ss*2,ss*2);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
+    if(fr){ctx.globalAlpha=.5}else if(fur&&Math.sin(S.t*26+b.ph)<-.3)ctx.globalAlpha=.22; // la chispa parpadea
+    ctx.drawImage(SPR.spark,tx*R-ss,ty*R-ss,ss*2,ss*2);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
   ctx.restore();
 }
 function drawCO(c){
@@ -1148,6 +1206,8 @@ document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{A.pick();nav(
 $('tShop').onclick=()=>{A.pick();nav('shop')};$('tMis').onclick=()=>{A.pick();nav('mis')};$('tWhl').onclick=()=>{A.pick();nav('whl')};
 $('tHow').onclick=$('setHow').onclick=()=>{A.pick();nav('how')};$('tSet').onclick=$('hSet').onclick=()=>{A.pick();nav('set')};
 $('shopTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){Shop.tab=b.dataset.tab;Shop.pending=null;A.pick();Shop.render()}};
+$('tSkins').onclick=()=>{A.pick();nav('skins')};
+$('skinGrid').onclick=e=>{const b=e.target.closest('[data-skin]');if(b&&!b.disabled)SkinsUI.pick(b.dataset.skin)};
 $('shopGrid').onclick=e=>{const b=e.target.closest('[data-buy]');if(b&&!b.disabled)Shop.tap(b.dataset.buy,b)};
 $('misList').onclick=e=>{const b=e.target.closest('[data-claim],[data-bonus]');if(!b)return;if(b.dataset.bonus)Missions.claimBonus(b);else Missions.claim(+b.dataset.claim,b);ui.badges()};
 $('spinB').onclick=()=>{A.init();Wheel.spin()};
@@ -1354,6 +1414,26 @@ const Inv={shown:false,built:false,
     this.render()}};
 $('inv').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(b&&!b.disabled)Inv.use(b.dataset.use)});
 
+/* ---------- skins: elegir el aspecto de las bombas (usa el mismo sistema que la tienda) ---------- */
+function skinPreview(c,st,t){const [x,w,h]=fitCanvas(c);x.clearRect(0,0,w,h);x.fillStyle='#14152a';x.fillRect(0,0,w,h);
+  const r=Math.min(w*.2,h*.28),cx=w*.5,cy=h*.56,fur=st==='furiosa';
+  for(const [tp,px,sc] of[['R',.17,.5],['B',.83,.5]]){x.save();x.translate(w*px,h*.72);bombBody(x,tp,r*sc,st);x.restore()}
+  x.save();x.translate(cx,cy);const [fx,fy]=fuseTip(.75);x.beginPath();x.moveTo(FUSE[0][0]*r,FUSE[0][1]*r);for(let k=1;k<=15;k++)x.lineTo(FUSE[k][0]*r,FUSE[k][1]*r);
+  x.lineCap='round';x.lineJoin='round';x.strokeStyle=fur?'#05060a':'#3a2612';x.lineWidth=r*(fur?.22:.18);x.stroke();x.strokeStyle=fur?'#e0b45c':'#d9b07a';x.lineWidth=r*(fur?.13:.1);x.stroke();
+  if(fur){x.setLineDash([r*.07,r*.09]);x.strokeStyle='#8a5a1c';x.lineWidth=r*.13;x.lineCap='butt';x.stroke();x.setLineDash([])}
+  bombBody(x,'N',r,st);
+  const on=!fur||Math.sin(t*26)>-.3,sr=r*(.42+.12*Math.sin(t*31));x.globalAlpha=on?1:.22;x.globalCompositeOperation='lighter';
+  const sg=x.createRadialGradient(fx*r,fy*r,0,fx*r,fy*r,sr);sg.addColorStop(0,'rgba(255,255,240,1)');sg.addColorStop(.25,'rgba(255,230,120,.95)');sg.addColorStop(.6,'rgba(255,130,30,.4)');sg.addColorStop(1,'rgba(255,60,0,0)');
+  x.fillStyle=sg;x.beginPath();x.arc(fx*r,fy*r,sr,0,TAU);x.fill();x.restore()}
+const SkinsUI={raf:0,
+  list(){const a=['bomb_classic','bomb_furiosa'];return[...a,...ITEMS.filter(i=>i.slot==='bomb'&&!a.includes(i.id)&&P.owned.includes(i.id)).map(i=>i.id)].map(id=>ITEM[id]).filter(Boolean)},
+  render(){$('skinGrid').innerHTML=this.list().map((it,i)=>{const on=P.eq.bomb===it.id,own=P.owned.includes(it.id);
+      return`<div class="item${on?' eq':''}" style="animation-delay:${i*.04}s"><canvas data-skinart="${it.id}"></canvas><b>${esc(it.n)}</b><p>${esc(it.d)}</p><button class="buy ${on?'done':'eqp'}" data-skin="${it.id}"${on||!own?' disabled':''}>${on?'Equipada ✓':'Equipar'}</button></div>`}).join('');
+    this.loop()},
+  pick(id){const it=ITEM[id];if(!it||it.slot!=='bomb'||!P.owned.includes(id)||P.eq.bomb===id)return;P.eq.bomb=id;Save.write();applyCosmetics();A.pick();toast(it.n+' equipada');this.render()},
+  loop(){cancelAnimationFrame(this.raf);const t0=performance.now(),cs=[...$('skinGrid').querySelectorAll('canvas[data-skinart]')];
+    const f=now=>{if(cur!=='skins')return;const t=(now-t0)/1000;for(const c of cs)skinPreview(c,c.dataset.skinart.slice(5),t);this.raf=requestAnimationFrame(f)};f(t0)}};
+
 /* ---------- shop ---------- */
 const Shop={tab:'excl',pending:null,pendT:0,anim:[],raf:0,
   state(it){const own=P.owned.includes(it.id);
@@ -1476,12 +1556,13 @@ ui.coins.hold=false;
 
 /* ---------- navigation ---------- */
 let cur='home';
-const SCR=['home','shop','mis','whl','set','how','res'];
+const SCR=['home','shop','skins','mis','whl','set','how','res'];
 function nav(id){
   cur=id;for(const s of SCR)$(s).classList.toggle('on',s===id);
   if(id==='home'){ui.home();requestAnimationFrame(()=>Hero.start())}else Hero.stop();
   if(id==='shop'){Shop.pending=null;Shop.render()}
   if(id==='mis')MisUI.render();
+  if(id==='skins')SkinsUI.render();
   if(id==='whl'){requestAnimationFrame(()=>WheelUI.draw());WheelUI.status()}
   if(id==='set')SetUI.render();
   if(id==='how')drawLegend();
@@ -1593,7 +1674,7 @@ let booted=false;const go=()=>{if(booted)return;booted=true;boot()};
 setTimeout(go,1500);
 if(document.fonts)document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{if(booted){lastKey='';layout();drawLegend()}});
 if(document.fonts)document.fonts.ready.then(()=>{if(booted){lastKey='';layout();drawLegend()}});
-window.__bombas={S,bombs,cos,baskets,release,held,P,Save,Missions,Wheel,Shop,Prog,ITEM,nav,start,Inv,spawnInterval,maxLives,params,phaseLen,phaseFor,groupAvg,groupCount,SPAWN_INTERVAL_MIN,get run(){return run}};
+window.__bombas={bombBody,SkinsUI,S,bombs,cos,baskets,release,held,P,Save,Missions,Wheel,Shop,Prog,ITEM,nav,start,Inv,spawnInterval,maxLives,params,phaseLen,phaseFor,groupAvg,groupCount,SPAWN_INTERVAL_MIN,get run(){return run}};
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
