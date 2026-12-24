@@ -449,7 +449,7 @@ const ITEMS=[
  {id:'bask_chrome',slot:'bask',n:'Cromo',d:'Acero pulido de alta gama.',lv:3},
  {id:'bask_candy',slot:'bask',n:'Caramelo',d:'Rayas de bastón dulce.',wheel:1},
  {id:'bomb_classic',slot:'bomb',n:'Clásica',d:'La bomba de siempre.',p:0},
- {id:'bomb_furiosa',slot:'bomb',n:'Bomba Furiosa',d:'Cara de enfado, contorno grueso y mecha de cuerda.',p:0},
+ {id:'bomb_furiosa',slot:'bomb',n:'Bomba Furiosa',d:'Negra azulada y enfadada. El color de sus ojos y de su reflejo indica la cesta.',p:0},
  {id:'bomb_stripe',slot:'bomb',n:'Rayas',d:'Brillo con rayas diagonales.',p:750},
  {id:'bomb_cyber',slot:'bomb',n:'Cíber',d:'Circuitos de neón encendidos.',p:750},
  {id:'bomb_pixel',slot:'bomb',n:'Píxel',d:'Estilo retro de 8 bits.',p:750},
@@ -663,9 +663,12 @@ function bombBody(c,type,r,style,tense){
   specular(c,r);
 }
 /* Bomba Furiosa: dibujo original por código. tense=true: a punto de explotar (ojos más cerrados, boca más apretada) */
-const FURIOSA_BODY={N:['#4b5672','#1c2234','#06080e']}; // negra azulada; rojas y azules usan su color normal
+const FURIOSA_BODY=['#4b5672','#1c2234','#06080e']; // todas negras azuladas
+const FURIOSA_BODY_HOT=['#8a4a55','#4a1a22','#14060a']; // a punto de explotar: cuerpo rojizo (ojos y reflejo mantienen su color)
+/* para saber a qué cesta va cada una: color del reflejo del borde y de los ojos (la negra, morado y ojos negros) */
+const FURIOSA_MARK={R:{rim:'#ff4a3d',rim2:'#ffb0a6',iris:'#ff3b30'},B:{rim:'#3d8dff',rim2:'#a8d4ff',iris:'#2f86ff'},N:{rim:'#b076ff',rim2:'#cdaaff',iris:null}};
 function furiosaBomb(c,type,r,tense){
-  const [l,m,d]=FURIOSA_BODY[type]||COL[type],ol='#05060a';
+  const [l,m,d]=tense?FURIOSA_BODY_HOT:FURIOSA_BODY,mk2=FURIOSA_MARK[type]||FURIOSA_MARK.N,ol='#05060a';
   // tapa metálica (misma posición que la clásica, donde nace la mecha)
   c.save();c.translate(r*.56,-r*.56);c.rotate(Math.PI/4);
   const cg=c.createLinearGradient(-r*.27,0,r*.27,0);cg.addColorStop(0,'#3a4050');cg.addColorStop(.42,'#d3d9e4');cg.addColorStop(1,'#262b36');
@@ -675,7 +678,7 @@ function furiosaBomb(c,type,r,tense){
   const g=c.createRadialGradient(-r*.38,-r*.42,r*.06,0,0,r*1.05);g.addColorStop(0,l);g.addColorStop(.45,m);g.addColorStop(1,d);
   c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,TAU);c.fill();
   // reflejo morado en el borde derecho
-  c.save();c.beginPath();c.arc(0,0,r,0,TAU);c.clip();c.strokeStyle='rgba(176,118,255,.7)';c.lineWidth=r*.14;c.beginPath();c.arc(-r*.08,0,r*.93,-.75,.95);c.stroke();c.strokeStyle='rgba(205,170,255,.55)';c.lineWidth=r*.05;c.beginPath();c.arc(-r*.08,0,r*.9,-.45,.55);c.stroke();c.restore();
+  c.save();c.beginPath();c.arc(0,0,r,0,TAU);c.clip();c.globalAlpha=.9;c.strokeStyle=mk2.rim;c.lineWidth=r*.2;c.beginPath();c.arc(-r*.08,0,r*.93,-.75,.95);c.stroke();c.globalAlpha=.6;c.strokeStyle=mk2.rim2;c.lineWidth=r*.05;c.beginPath();c.arc(-r*.08,0,r*.9,-.45,.55);c.stroke();c.globalAlpha=1;c.restore();
   // contorno negro grueso
   c.lineWidth=r*.13;c.strokeStyle=ol;c.beginPath();c.arc(0,0,r,0,TAU);c.stroke();
   // brillo arriba a la izquierda
@@ -686,7 +689,8 @@ function furiosaBomb(c,type,r,tense){
   for(const sg of[-1,1]){const ex=sg*r*.34,ey=-r*.05,inX=ex-sg*r*.3,outX=ex+sg*r*.3;
     c.save();c.beginPath();c.ellipse(ex,ey,r*.24,r*.26,0,0,TAU);c.fillStyle='#fff';c.fill();c.clip();
     c.fillStyle='#c9bdf0';c.beginPath();c.ellipse(ex,ey+r*.2,r*.26,r*.1,0,0,TAU);c.fill(); // sombra lila abajo
-    c.fillStyle=ol;c.beginPath();c.arc(ex-sg*r*.07,ey+r*.08,r*.115,0,TAU);c.fill(); // pupila
+    if(mk2.iris){c.fillStyle=mk2.iris;c.beginPath();c.arc(ex-sg*r*.07,ey+r*.08,r*.15,0,TAU);c.fill()} // iris de color
+    c.fillStyle=ol;c.beginPath();c.arc(ex-sg*r*.07,ey+r*.08,mk2.iris?r*.075:r*.115,0,TAU);c.fill(); // pupila
     c.fillStyle='#fff';c.beginPath();c.arc(ex-sg*r*.07-r*.035,ey+r*.045,r*.04,0,TAU);c.fill();
     c.fillStyle=d;c.beginPath();c.moveTo(outX,ey-r*.6);c.lineTo(outX,ey-r*(.2-k));c.lineTo(inX,ey+r*(.01+k));c.lineTo(inX,ey-r*.6);c.closePath();c.fill(); // párpado inclinado
     c.restore();
@@ -1090,7 +1094,7 @@ function drawBomb(b){
   if(fur){ctx.setLineDash([R*.07,R*.09]);ctx.strokeStyle='#8a5a1c';ctx.lineWidth=R*.13;ctx.lineCap='butt';ctx.stroke();ctx.setLineDash([]);ctx.lineCap='round'} // trenzado de cuerda
   ctx.fillStyle='#1a1008';ctx.beginPath();ctx.arc(tx*R,ty*R,R*.1,0,TAU);ctx.fill();
   const h=R*1.45;ctx.drawImage(fur&&danger?SPR[b.type+'_t']:SPR[b.type],-h,-h,h*2,h*2);
-  if(fur&&danger){ctx.fillStyle=`rgba(255,40,25,${(.12+.18*(1-frac/.32))*(.8+.2*Math.sin(b.ph*2))})`;ctx.beginPath();ctx.arc(0,0,R,0,TAU);ctx.fill()} // se pone rojiza
+  if(fur&&danger){} // se pone rojiza: ya lo hace su dibujo tenso (SPR[tipo+'_t'])
   else if(blink){ctx.fillStyle=frac<.15?'rgba(255,60,40,.5)':'rgba(255,255,255,.42)';ctx.beginPath();ctx.arc(0,0,R,0,TAU);ctx.fill()}
   if(fr){ctx.strokeStyle='rgba(190,245,255,.9)';ctx.lineWidth=3;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(0,0,R*1.04,0,TAU);ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle='rgba(160,230,255,.25)';ctx.beginPath();ctx.arc(0,0,R,0,TAU);ctx.fill()}
